@@ -1,0 +1,1596 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en" class="antialiased"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;CartLens — Product-Level Food &amp; Grocery Tracker&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Tailwind CSS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Google Fonts: Inter &amp; JetBrains Mono --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Lucide Icons --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/lucide@latest"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>darkMode: 'class',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>fontFamily: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>sans: ['Inter', 'system-ui', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mono: ['JetBrains Mono', 'monospace'],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>},</p>
+<p class="p1"><span class="Apple-converted-space">          </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>brand: {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>50: '#ecfdf5',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>100: '#d1fae5',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>500: '#10b981',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>600: '#059669',</p>
+<p class="p1"><span class="Apple-converted-space">              </span>700: '#047857',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Smooth custom scrollbars and subtle transitions */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>::-webkit-scrollbar { width: 6px; height: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>::-webkit-scrollbar-track { background: transparent; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.4); border-radius: 9999px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.6); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.fade-in { animation: fadeIn 0.22s ease-out forwards; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@keyframes fadeIn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>from { opacity: 0; transform: translateY(4px); }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>to { opacity: 1; transform: translateY(0); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Toast Notification Banner (No alert() used) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Top Navigation Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-2.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm shadow-emerald-500/20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="scan-line" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="font-bold text-lg tracking-tight"&gt;CartLens&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"&gt;Product-Level AI&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Desktop Tab Switcher --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;nav class="hidden md:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('scan')" data-tab="scan" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="camera" class="w-4 h-4"&gt;&lt;/i&gt; Scan &amp; Parse</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="pie-chart" class="w-4 h-4"&gt;&lt;/i&gt; Insights</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="switchTab('history')" data-tab="history" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="receipt" class="w-4 h-4"&gt;&lt;/i&gt; Receipts</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="nav-receipt-count" class="text-xs px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-slate-700"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Utility Controls --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="sync-now-btn" onclick="syncFromGoogleSheet(true)" title="Sync with Google Sheets" class="hidden px-2.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 transition-colors flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i id="sync-icon" data-lucide="refresh-cw" class="w-3.5 h-3.5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="hidden sm:inline" id="sync-status-text"&gt;Synced&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="toggleSettingsModal()" title="Cloud Sync, API Key &amp; Backup Settings" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="sliders-horizontal" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span id="api-status-dot" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="toggleTheme()" title="Toggle Light/Dark Mode" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i id="theme-icon" data-lucide="moon" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Main Content Container --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 md:pb-12"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==================== TAB 1: SCAN &amp; PARSE ==================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-scan" class="tab-view space-y-6 fade-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Capture Card --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-xl font-bold tracking-tight"&gt;Capture Receipt or Order&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5"&gt;Snap a grocery receipt, upload a delivery screenshot, or paste email text.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Quick Sample Loaders --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex flex-wrap items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="loadSampleReceipt('grocery')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/20 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 transition-colors flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;i data-lucide="sparkles" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Sample Grocery</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="loadSampleReceipt('delivery')" class="text-xs font-semibold px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-500/20 hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-colors flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;i data-lucide="bike" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Sample DoorDash</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Input Mode Switcher --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Image / Camera Upload Zone --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="drop-zone" class="relative group border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 dark:hover:border-emerald-500 rounded-2xl p-6 flex flex-col items-center justify-center text-center transition-all bg-slate-50/60 dark:bg-slate-800/30 min-h-[210px]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="file" id="receipt-file-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="file" id="receipt-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event)" /&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="image-preview-empty" class="flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i data-lucide="camera" class="w-6 h-6"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p class="text-sm font-semibold"&gt;Photo or Screenshot&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs"&gt;Thermal paper receipts, Instacart, DoorDash, or Uber Eats screenshots&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex items-center gap-2 mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="button" onclick="document.getElementById('receipt-camera-input').click()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;i data-lucide="camera" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Take Photo</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="button" onclick="document.getElementById('receipt-file-input').click()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-xs font-semibold transition-colors flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;i data-lucide="upload" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Upload File</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Selected Image Preview --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="image-preview-filled" class="hidden w-full flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="relative max-h-44 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;img id="preview-img" src="" alt="Receipt preview" class="max-h-44 object-contain" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="button" onclick="clearSelectedImage()" class="absolute top-2 right-2 p-1.5 rounded-lg bg-slate-900/75 text-white hover:bg-slate-900 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;i data-lucide="x" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p id="preview-filename" class="text-xs text-slate-500 dark:text-slate-400 mt-2 truncate max-w-[240px]"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Raw Text Paste Zone --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex flex-col"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="raw-receipt-text" class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span&gt;Or Paste Digital / Email Receipt Text&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button type="button" onclick="document.getElementById('raw-receipt-text').value = ''" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 lowercase font-normal"&gt;clear&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;textarea id="raw-receipt-text" rows="6" placeholder="Paste email receipt or order summary here...&amp;#10;Example:&amp;#10;Walmart Pickup 12/08/2026&amp;#10;GV WHL MLK 1GAL <span class="Apple-converted-space">  </span>3.48&amp;#10;ORG BANANAS <span class="Apple-converted-space">      </span>1.89&amp;#10;PAPER TOWELS 6PK<span class="Apple-converted-space">  </span>8.97" class="flex-1 w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/30 p-3.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 resize-none"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Parse Action Bar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="cpu" class="w-4 h-4 text-emerald-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Powered by &lt;strong class="text-slate-700 dark:text-slate-200"&gt;Gemini 2.5 Flash&lt;/strong&gt; — normalizes cryptic store abbreviations &amp;amp; separates non-food items.&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button id="parse-btn" onclick="parseReceiptWithGemini()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm shadow-emerald-600/20 transition-all flex items-center justify-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="wand-2" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="parse-btn-text"&gt;Extract Line Items&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Loading State --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="parsing-loader" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 text-center space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="w-10 h-10 border-4 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin mx-auto"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="font-semibold text-sm"&gt;Analyzing receipt items &amp;amp; normalizing product names...&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-xs text-slate-500 dark:text-slate-400"&gt;Separating food categories, delivery fees, and household non-food items.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Editable Review &amp; Save Workbench --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="review-workbench" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm space-y-5 fade-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"&gt;Review &amp;amp; Verify&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h2 class="text-lg font-bold"&gt;Extracted Line Items&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs text-slate-500 dark:text-slate-400 mt-1"&gt;Tweak normalized names, categories, or uncheck non-food items before saving to your ledger.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="addBlankItemRow()" class="self-start sm:self-auto px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="plus" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Add Item</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Receipt Metadata Header Form --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-2 sm:grid-cols-5 gap-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-200/70 dark:border-slate-700/70"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="col-span-2 sm:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1"&gt;Merchant / Store&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" id="edit-merchant" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1"&gt;Date&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="date" id="edit-date" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1"&gt;Order Type&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="edit-order-type" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="in_store"&gt;In-Store / Pickup&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="delivery"&gt;Delivery / Takeout&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="col-span-2 sm:col-span-1 grid grid-cols-2 sm:grid-cols-1 gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1"&gt;Fees &amp;amp; Tip ($)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input type="number" step="0.01" id="edit-fees" oninput="recalculateDraftTotals()" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/40" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Tax &amp; Summary Strip --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 text-xs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label class="flex items-center gap-1.5 font-medium text-slate-600 dark:text-slate-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span&gt;Tax ($):&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input type="number" step="0.01" id="edit-tax" oninput="recalculateDraftTotals()" class="w-20 px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex flex-wrap items-center gap-4 font-mono"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Food: &lt;strong id="draft-food-total" class="text-emerald-600 dark:text-emerald-400"&gt;$0.00&lt;/strong&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Non-Food/Fees/Tax: &lt;strong id="draft-nonfood-total" class="text-amber-600 dark:text-amber-400"&gt;$0.00&lt;/strong&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Grand Total: &lt;strong id="draft-grand-total" class="text-slate-900 dark:text-white"&gt;$0.00&lt;/strong&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Editable Items Container (Responsive Cards on Mobile, Clean Table on Desktop) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="draft-items-list" class="space-y-2.5"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Save / Discard Footer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" onclick="discardDraft()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-medium transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Discard</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" onclick="saveDraftReceipt()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm shadow-emerald-600/20 transition-all flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="check-circle-2" class="w-4 h-4"&gt;&lt;/i&gt; Save to Tracker</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==================== TAB 2: PRODUCT ANALYTICS DASHBOARD ==================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-dashboard" class="tab-view hidden space-y-6 fade-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Filter &amp; Export Bar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="setDateFilter('month')" data-filter="month" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"&gt;This Month&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="setDateFilter('30d')" data-filter="30d" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"&gt;Last 30 Days&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="setDateFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"&gt;All Time&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="download" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Export Itemized CSV</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- KPI Summary Cards --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;True Food Spend&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="p-1.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"&gt;&lt;i data-lucide="shopping-basket" class="w-4 h-4"&gt;&lt;/i&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="kpi-food-spend" class="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-emerald-600 dark:text-emerald-400"&gt;$0.00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="kpi-food-pct" class="text-xs text-slate-500 dark:text-slate-400 mt-1"&gt;0% of total spend&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Fees, Tips &amp;amp; Non-Food&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="p-1.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400"&gt;&lt;i data-lucide="receipt" class="w-4 h-4"&gt;&lt;/i&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="kpi-overhead-spend" class="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight"&gt;$0.00&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="kpi-overhead-breakdown" class="text-xs text-slate-500 dark:text-slate-400 mt-1"&gt;Delivery fees, tax &amp;amp; household&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Top Food Category&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="p-1.5 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400"&gt;&lt;i data-lucide="layers" class="w-4 h-4"&gt;&lt;/i&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="kpi-top-category" class="text-lg sm:text-xl font-bold truncate"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="kpi-top-category-amt" class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono"&gt;$0.00 spent&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;Trips &amp;amp; Line Items&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400"&gt;&lt;i data-lucide="list-checks" class="w-4 h-4"&gt;&lt;/i&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="kpi-receipt-count" class="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p id="kpi-item-count" class="text-xs text-slate-500 dark:text-slate-400 mt-1"&gt;0 individual products tracked&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Main Analytics Grid: Category Breakdown + Top Purchased Products --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="grid grid-cols-1 lg:grid-cols-12 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Category Breakdown Card --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="lg:col-span-5 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-base font-bold"&gt;Spending by Category&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 mb-5"&gt;Where every dollar goes across food groups &amp;amp; overhead&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="category-bars-container" class="space-y-4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span&gt;In-Store vs. Delivery&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span id="channel-split-label" class="font-mono font-semibold text-slate-700 dark:text-slate-200"&gt;—&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Top Purchased Products Leaderboard --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="lg:col-span-7 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;h2 class="text-base font-bold"&gt;Top Purchased Products&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"&gt;Grouped by normalized product name to reveal repeat spend&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="product-category-filter" onchange="renderDashboard()" class="text-xs px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-medium focus:outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="ALL"&gt;All Categories&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Produce"&gt;Produce&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Meat &amp; Dairy"&gt;Meat &amp;amp; Dairy&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Pantry"&gt;Pantry&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Snacks &amp; Beverages"&gt;Snacks &amp;amp; Beverages&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Prepared/Takeout"&gt;Prepared/Takeout&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;option value="Non-Food"&gt;Non-Food&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="top-products-list" class="divide-y divide-slate-100 dark:divide-slate-800"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- ==================== TAB 3: RECEIPT HISTORY ==================== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section id="tab-history" class="tab-view hidden space-y-4 fade-in"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 class="text-lg font-bold"&gt;Saved Receipts &amp;amp; Orders&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"&gt;Click any trip to inspect individual products, prices, and fees.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="resetSampleData()" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Settings / API Key &amp; Google Sheets Sync Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-5 fade-in my-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="text-lg font-bold flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="cloud" class="w-5 h-5 text-emerald-500"&gt;&lt;/i&gt; Cloud Sync &amp;amp; Persistence Settings</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="toggleSettingsModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;i data-lucide="x" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Google Sheets Webhook Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"&gt;Google Apps Script Web App URL&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" onclick="copyAppsScriptCode()" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="copy" class="w-3 h-3"&gt;&lt;/i&gt; Copy Sheet Script</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="url" id="gsheet-webhook-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/40" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Connects CartLens to a free private Google Sheet so your receipts persist permanently and sync between phone &amp;amp; desktop.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Gemini API Key Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"&gt;Optional Gemini API Key (For Local Hosting)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="password" id="custom-api-key-input" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500/40" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Instant File Backup / Restore --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pt-2 border-t border-slate-100 dark:border-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2"&gt;Manual File Backup (.json)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-wrap items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" onclick="exportJsonBackup()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="download" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Download Backup</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" onclick="document.getElementById('import-json-input').click()" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;i data-lucide="upload" class="w-3.5 h-3.5"&gt;&lt;/i&gt; Restore Backup</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="file" id="import-json-input" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="toggleSettingsModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="saveSettings()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"&gt;Save &amp;amp; Sync&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 1. STATE &amp; CONSTANTS</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = 'cartlens_receipts_v1';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const API_KEY_STORAGE = 'cartlens_gemini_key_v1';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const WEBHOOK_STORAGE = 'cartlens_gsheet_webhook_v1';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const CATEGORIES = [</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Produce',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Meat &amp; Dairy',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Pantry',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Snacks &amp; Beverages',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Prepared/Takeout',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Non-Food'</p>
+<p class="p1"><span class="Apple-converted-space">    </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const CATEGORY_COLORS = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Produce': { bar: 'bg-emerald-500', badge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Meat &amp; Dairy': { bar: 'bg-rose-500', badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Pantry': { bar: 'bg-amber-500', badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Snacks &amp; Beverages': { bar: 'bg-purple-500', badge: 'bg-purple-500/10 text-purple-600 dark:text-purple-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Prepared/Takeout': { bar: 'bg-orange-500', badge: 'bg-orange-500/10 text-orange-600 dark:text-orange-400' },</p>
+<p class="p1"><span class="Apple-converted-space">      </span>'Non-Food': { bar: 'bg-slate-400', badge: 'bg-slate-500/10 text-slate-600 dark:text-slate-400' }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let receipts = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let currentDraft = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let selectedImageBase64 = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let selectedImageMime = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let activeTab = 'scan';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let dateFilter = 'all';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Helper: Get ISO date string N days ago relative to today</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function daysAgoISO(days) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const d = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>d.setDate(d.getDate() - days);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return d.toISOString().split('T')[0];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Pre-seeded realistic receipts so the dashboard is immediately insightful</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getSeedReceipts() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: 'seed-1',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>merchant: "Aldi",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>date: daysAgoISO(2),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>order_type: 'in_store',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>fees_and_tip: 0.00,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tax: 1.42,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'ORG BANANAS', normalized_name: 'Organic Bananas', category: 'Produce', quantity: 1, total_price: 1.89, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'AVOCADOS 4CT', normalized_name: 'Avocados (4 Pack)', category: 'Produce', quantity: 1, total_price: 3.49, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'FRNDLY FRM WHL MLK', normalized_name: 'Whole Milk (1 Gallon)', category: 'Meat &amp; Dairy', quantity: 1, total_price: 3.19, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'CHKN BRST BNLS', normalized_name: 'Chicken Breast (Boneless)', category: 'Meat &amp; Dairy', quantity: 1, total_price: 9.85, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'CLNCY TORTILLA CHPS', normalized_name: 'Tortilla Chips', category: 'Snacks &amp; Beverages', quantity: 2, total_price: 4.38, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'SPRKLNG WTR LIME 12PK', normalized_name: 'Sparkling Water (12 Pack)', category: 'Snacks &amp; Beverages', quantity: 1, total_price: 4.29, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'BOULDER PPR TWLS', normalized_name: 'Paper Towels', category: 'Non-Food', quantity: 1, total_price: 7.99, is_food: false }</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: 'seed-2',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>merchant: "DoorDash - Chipotle",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>date: daysAgoISO(5),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>order_type: 'delivery',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>fees_and_tip: 9.45,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tax: 2.38,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'CHKN BURRITO BOWL', normalized_name: 'Chicken Burrito Bowl', category: 'Prepared/Takeout', quantity: 1, total_price: 11.75, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'STEAK QUESADILLA', normalized_name: 'Steak Quesadilla', category: 'Prepared/Takeout', quantity: 1, total_price: 12.95, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'CHIPS &amp; GUAC', normalized_name: 'Chips &amp; Guacamole', category: 'Snacks &amp; Beverages', quantity: 1, total_price: 4.95, is_food: true }</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: 'seed-3',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>merchant: "Walmart Supercenter",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>date: daysAgoISO(11),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>order_type: 'in_store',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>fees_and_tip: 0.00,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tax: 2.15,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'GV WHL MLK 1GAL', normalized_name: 'Whole Milk (1 Gallon)', category: 'Meat &amp; Dairy', quantity: 1, total_price: 3.48, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'LRG WHT EGGS 18CT', normalized_name: 'Large Eggs (18 Count)', category: 'Meat &amp; Dairy', quantity: 1, total_price: 4.62, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'ORG BANANAS', normalized_name: 'Organic Bananas', category: 'Produce', quantity: 1, total_price: 2.12, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'HONEYCRISP APPLES', normalized_name: 'Honeycrisp Apples', category: 'Produce', quantity: 1, total_price: 5.40, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'BARILLA SPAGHETTI', normalized_name: 'Spaghetti Pasta', category: 'Pantry', quantity: 2, total_price: 3.68, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'RAOS MARINARA 24OZ', normalized_name: 'Marinara Pasta Sauce', category: 'Pantry', quantity: 1, total_price: 6.88, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'SPRKLNG WTR LIME 12PK', normalized_name: 'Sparkling Water (12 Pack)', category: 'Snacks &amp; Beverages', quantity: 1, total_price: 4.48, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'HEFTY TRASH BAGS', normalized_name: 'Trash Bags', category: 'Non-Food', quantity: 1, total_price: 11.97, is_food: false }</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 2. INITIALIZATION &amp; THEME</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('DOMContentLoaded', async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>initTheme();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loadReceiptsFromStorage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const savedKey = localStorage.getItem(API_KEY_STORAGE) || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const savedWebhook = localStorage.getItem(WEBHOOK_STORAGE) || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('custom-api-key-input').value = savedKey;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('gsheet-webhook-input').value = savedWebhook;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateSyncBadgeVisibility();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>switchTab('scan');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lucide.createIcons();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (savedWebhook) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await syncFromGoogleSheet(false);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function initTheme() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const savedTheme = localStorage.getItem('cartlens_theme');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (savedTheme === 'dark' || (!savedTheme &amp;&amp; prefersDark)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.documentElement.classList.add('dark');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateThemeIcon();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleTheme() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.documentElement.classList.toggle('dark');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const isDark = document.documentElement.classList.contains('dark');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem('cartlens_theme', isDark ? 'dark' : 'light');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateThemeIcon();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateThemeIcon() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const isDark = document.documentElement.classList.contains('dark');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const icon = document.getElementById('theme-icon');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showToast(message, type = 'success') {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('toast-container');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const toast = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const styles = type === 'error'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 'bg-rose-600 text-white border-rose-500'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: type === 'info'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>? 'bg-slate-800 text-white border-slate-700'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>: 'bg-emerald-600 text-white border-emerald-500';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>toast.className = `${styles} border px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between gap-3 pointer-events-auto fade-in`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>toast.innerHTML = `&lt;span&gt;${message}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.appendChild(toast);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toast.style.opacity = '0';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>toast.style.transition = 'opacity 0.25s ease';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>setTimeout(() =&gt; toast.remove(), 250);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, 3200);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function toggleSettingsModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('settings-modal').classList.toggle('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function saveSettings() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const keyVal = document.getElementById('custom-api-key-input').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const webhookVal = document.getElementById('gsheet-webhook-input').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(API_KEY_STORAGE, keyVal);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(WEBHOOK_STORAGE, webhookVal);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateSyncBadgeVisibility();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>toggleSettingsModal();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (webhookVal) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('Settings saved! Syncing with Google Sheets...', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await pushAllReceiptsToGoogleSheet();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await syncFromGoogleSheet(true);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('Settings saved locally.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateSyncBadgeVisibility() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const webhook = localStorage.getItem(WEBHOOK_STORAGE);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const btn = document.getElementById('sync-now-btn');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (webhook) btn.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else btn.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 3. STORAGE &amp; GOOGLE SHEETS CLOUD SYNC</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadReceiptsFromStorage() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (raw) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>receipts = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>receipts = getSeedReceipts();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>saveReceiptsToStorage(false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>receipts = getSeedReceipts();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateReceiptBadges();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveReceiptsToStorage(triggerCloudPush = true) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(receipts));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateReceiptBadges();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (triggerCloudPush &amp;&amp; localStorage.getItem(WEBHOOK_STORAGE)) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pushAllReceiptsToGoogleSheet();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function syncFromGoogleSheet(notify = true) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const webhook = localStorage.getItem(WEBHOOK_STORAGE);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!webhook) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const icon = document.getElementById('sync-icon');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const label = document.getElementById('sync-status-text');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (icon) icon.classList.add('animate-spin');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (label) label.textContent = 'Syncing...';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const res = await fetch(webhook);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!res.ok) throw new Error('Failed to fetch sheet');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const data = await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (Array.isArray(data.receipts)) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>// Merge remote receipts with any unsynced local ones by ID</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const mergedMap = new Map();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>data.receipts.forEach(r =&gt; mergedMap.set(r.id, r));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>receipts.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!mergedMap.has(r.id)) mergedMap.set(r.id, r);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>});</p>
+<p class="p1"><span class="Apple-converted-space">          </span>receipts = Array.from(mergedMap.values()).sort((a, b) =&gt; (b.date || '').localeCompare(a.date || ''));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(receipts));</p>
+<p class="p1"><span class="Apple-converted-space">          </span>updateReceiptBadges();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (activeTab === 'dashboard') renderDashboard();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (activeTab === 'history') renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (notify) showToast(`Synced ${receipts.length} receipts from Google Sheets.`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (label) label.textContent = 'Synced';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (label) label.textContent = 'Sync Error';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (notify) showToast('Could not reach Google Sheet webhook. Check URL &amp; deployment permissions.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (icon) icon.classList.remove('animate-spin');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function pushAllReceiptsToGoogleSheet() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const webhook = localStorage.getItem(WEBHOOK_STORAGE);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!webhook) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const label = document.getElementById('sync-status-text');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (label) label.textContent = 'Saving...';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await fetch(webhook, {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>mode: 'no-cors',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>headers: { 'Content-Type': 'text/plain;charset=utf-8' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>body: JSON.stringify({ action: 'sync_all', receipts })</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (label) label.textContent = 'Synced';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (label) label.textContent = 'Offline';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function exportJsonBackup() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const blob = new Blob([JSON.stringify(receipts, null, 2)], { type: 'application/json' });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.download = `cartlens-backup-${daysAgoISO(0)}.json`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast('Downloaded JSON backup file.');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function importJsonBackup(event) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const file = event.target.files?.[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!file) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.onload = (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const imported = JSON.parse(e.target.result);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (!Array.isArray(imported)) throw new Error('Invalid format');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>receipts = imported;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>saveReceiptsToStorage(true);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>renderDashboard();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>toggleSettingsModal();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showToast(`Restored ${receipts.length} receipts from backup!`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showToast('Invalid JSON backup file.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.readAsText(file);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function copyAppsScriptCode() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const scriptCode = `function doGet(e) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ss = SpreadsheetApp.getActiveSpreadsheet();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let sheet = ss.getSheetByName('RawJSON');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!sheet) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return ContentService.createTextOutput(JSON.stringify({ receipts: [] })).setMimeType(ContentService.MimeType.JSON);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const raw = sheet.getRange('A1').getValue();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const receipts = raw ? JSON.parse(raw) : [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return ContentService.createTextOutput(JSON.stringify({ receipts })).setMimeType(ContentService.MimeType.JSON);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function doPost(e) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ss = SpreadsheetApp.getActiveSpreadsheet();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const payload = JSON.parse(e.postData.contents);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const receipts = payload.receipts || [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 1. Store exact JSON state for instant app sync</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let rawSheet = ss.getSheetByName('RawJSON') || ss.insertSheet('RawJSON');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rawSheet.getRange('A1').setValue(JSON.stringify(receipts));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 2. Write readable itemized rows to 'Items' tab for spreadsheet viewing</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let itemSheet = ss.getSheetByName('Items') || ss.insertSheet('Items');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>itemSheet.clear();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>itemSheet.appendRow(['Date', 'Merchant', 'Order Type', 'Product', 'Raw Text', 'Category', 'Is Food', 'Qty', 'Price']);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>receipts.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>(r.items || []).forEach(it =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>itemSheet.appendRow([r.date, r.merchant, r.order_type, it.normalized_name, it.raw_name, it.category, it.is_food, it.quantity, it.total_price]);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);</p>
+<p class="p1">}`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const textarea = document.createElement('textarea');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>textarea.value = scriptCode;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.body.appendChild(textarea);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>textarea.select();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.execCommand('copy');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.body.removeChild(textarea);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast('Copied Google Apps Script code to clipboard!');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 3. STORAGE MANAGEMENT</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadReceiptsFromStorage() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (raw) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>receipts = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>receipts = getSeedReceipts();</p>
+<p class="p1"><span class="Apple-converted-space">          </span>saveReceiptsToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>receipts = getSeedReceipts();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateReceiptBadges();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveReceiptsToStorage() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(receipts));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>updateReceiptBadges();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateReceiptBadges() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const badge = document.getElementById('nav-receipt-count');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (badge) badge.textContent = receipts.length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resetSampleData() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>receipts = getSeedReceipts();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveReceiptsToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderDashboard();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast('Restored sample grocery &amp; delivery receipts.');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function clearAllData() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>receipts = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveReceiptsToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderDashboard();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast('All saved receipts cleared.', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 4. NAVIGATION</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function switchTab(tabName) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>activeTab = tabName;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('.tab-view').forEach(el =&gt; el.classList.add('hidden'));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById(`tab-${tabName}`).classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Update Desktop Nav styling</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('.nav-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isTarget = btn.dataset.tab === tabName;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.className = isTarget</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: 'nav-btn px-4 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Update Mobile Nav styling</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('.mobile-nav-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isTarget = btn.dataset.tab === tabName;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.className = isTarget</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? 'mobile-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: 'mobile-nav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium text-slate-500 dark:text-slate-400';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (tabName === 'dashboard') renderDashboard();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (tabName === 'history') renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 5. IMAGE CAPTURE &amp; SAMPLE LOADERS</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function handleImageUpload(event) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const file = event.target.files?.[0];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!file) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.onload = (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const dataUrl = e.target.result;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedImageMime = file.type || 'image/jpeg';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>selectedImageBase64 = dataUrl.split(',')[1];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('preview-img').src = dataUrl;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('preview-filename').textContent = file.name;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('image-preview-empty').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('image-preview-filled').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reader.readAsDataURL(file);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function clearSelectedImage() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>selectedImageBase64 = null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>selectedImageMime = null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('receipt-file-input').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('receipt-camera-input').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('image-preview-filled').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('image-preview-empty').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadSampleReceipt(type) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>clearSelectedImage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (type === 'grocery') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('raw-receipt-text').value =</p>
+<p class="p1">`DICK'S FRESH MARKET - MENOMONIE WI</p>
+<p class="p1">DATE: ${daysAgoISO(0)}</p>
+<p class="p1">GV WHL MLK 1GAL<span class="Apple-converted-space">        </span>3.49</p>
+<p class="p1">ORG BANANAS 2.4LB<span class="Apple-converted-space">      </span>1.92</p>
+<p class="p1">KEMP SHARP CHEDDAR <span class="Apple-converted-space">    </span>4.29</p>
+<p class="p1">CHOBANI GRK YGRT 4PK <span class="Apple-converted-space">  </span>4.99</p>
+<p class="p1">SOURDOUGH BOULE<span class="Apple-converted-space">        </span>4.49</p>
+<p class="p1">BRAWNY PAPER TOWELS<span class="Apple-converted-space">    </span>8.99</p>
+<p class="p1">TAX<span class="Apple-converted-space">                    </span>1.24</p>
+<p class="p1">TOTAL <span class="Apple-converted-space">                </span>29.41`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>openDraftInEditor({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>merchant: "Dick's Fresh Market",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>date: daysAgoISO(0),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>order_type: 'in_store',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>fees_and_tip: 0.00,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tax: 1.24,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'GV WHL MLK 1GAL', normalized_name: 'Whole Milk (1 Gallon)', category: 'Meat &amp; Dairy', quantity: 1, total_price: 3.49, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'ORG BANANAS 2.4LB', normalized_name: 'Organic Bananas', category: 'Produce', quantity: 1, total_price: 1.92, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'KEMP SHARP CHEDDAR', normalized_name: 'Sharp Cheddar Cheese', category: 'Meat &amp; Dairy', quantity: 1, total_price: 4.29, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'CHOBANI GRK YGRT 4PK', normalized_name: 'Greek Yogurt (4 Pack)', category: 'Meat &amp; Dairy', quantity: 1, total_price: 4.99, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'SOURDOUGH BOULE', normalized_name: 'Sourdough Bread', category: 'Pantry', quantity: 1, total_price: 4.49, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'BRAWNY PAPER TOWELS', normalized_name: 'Paper Towels', category: 'Non-Food', quantity: 1, total_price: 8.99, is_food: false }</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('Loaded sample grocery receipt! Review items below.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('raw-receipt-text').value =</p>
+<p class="p1">`DOORDASH ORDER RECEIPT</p>
+<p class="p1">Merchant: Thai Orchid Cuisine</p>
+<p class="p1">Date: ${daysAgoISO(0)}</p>
+<p class="p1">1x Pad Thai Chicken <span class="Apple-converted-space">      </span>15.50</p>
+<p class="p1">1x Green Curry Tofu <span class="Apple-converted-space">      </span>14.95</p>
+<p class="p1">2x Thai Iced Tea <span class="Apple-converted-space">          </span>9.00</p>
+<p class="p1">Delivery Fee <span class="Apple-converted-space">              </span>3.99</p>
+<p class="p1">Service Fee<span class="Apple-converted-space">                </span>4.25</p>
+<p class="p1">Dasher Tip <span class="Apple-converted-space">                </span>6.00</p>
+<p class="p1">Estimated Tax<span class="Apple-converted-space">              </span>2.85</p>
+<p class="p1">Total Paid<span class="Apple-converted-space">                </span>56.54`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>openDraftInEditor({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>merchant: "DoorDash - Thai Orchid",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>date: daysAgoISO(0),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>order_type: 'delivery',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>fees_and_tip: 14.24,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>tax: 2.85,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'Pad Thai Chicken', normalized_name: 'Chicken Pad Thai', category: 'Prepared/Takeout', quantity: 1, total_price: 15.50, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'Green Curry Tofu', normalized_name: 'Tofu Green Curry', category: 'Prepared/Takeout', quantity: 1, total_price: 14.95, is_food: true },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ raw_name: 'Thai Iced Tea', normalized_name: 'Thai Iced Tea', category: 'Snacks &amp; Beverages', quantity: 2, total_price: 9.00, is_food: true }</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('Loaded sample DoorDash order! Notice fees &amp; tip separated.');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 6. GEMINI API STRUCTURED EXTRACTION (WITH EXPONENTIAL BACKOFF)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function parseReceiptWithGemini() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rawText = document.getElementById('raw-receipt-text').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!selectedImageBase64 &amp;&amp; !rawText) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('Please snap/upload a receipt photo or paste receipt text first.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const parseBtn = document.getElementById('parse-btn');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const loader = document.getElementById('parsing-loader');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>parseBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>parseBtn.classList.add('opacity-60');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loader.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('review-workbench').classList.add('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const systemPrompt = `You are a precision grocery and food receipt parser.</p>
+<p class="p1">Extract every line item from the receipt image or text.</p>
+<p class="p1">Rules:</p>
+<p class="p1">1. Normalize cryptic store abbreviations into clean, standardized product names (e.g., "GV WHL MLK 1GAL" -&gt; "Whole Milk (1 Gallon)", "ORG BANANAS" -&gt; "Organic Bananas") so repeat items across different stores group cleanly.</p>
+<p class="p1">2. Assign each item to strictly one category: "Produce", "Meat &amp; Dairy", "Pantry", "Snacks &amp; Beverages", "Prepared/Takeout", or "Non-Food".</p>
+<p class="p1">3. Set "is_food" to false for household supplies, paper towels, toiletries, pet food, or cleaning items; true for all edible food/beverages.</p>
+<p class="p1">4. Separate delivery fees, service fees, and driver tips into "fees_and_tip" (do not include them as food items).</p>
+<p class="p1">5. Extract tax into "tax". If date is missing, use "${daysAgoISO(0)}".`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const parts = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (rawText) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>parts.push({ text: `Parse this receipt:\n\n${rawText}` });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>parts.push({ text: 'Parse all line items, merchant, date, tax, and any delivery fees/tips from this receipt image.' });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (selectedImageBase64) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>parts.push({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>inlineData: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mimeType: selectedImageMime || 'image/jpeg',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>data: selectedImageBase64</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const payload = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>contents: [{ role: 'user', parts }],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>systemInstruction: { parts: [{ text: systemPrompt }] },</p>
+<p class="p1"><span class="Apple-converted-space">        </span>generationConfig: {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>responseMimeType: 'application/json',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>responseSchema: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>type: 'OBJECT',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>properties: {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>merchant: { type: 'STRING' },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>date: { type: 'STRING', description: 'YYYY-MM-DD format' },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>order_type: { type: 'STRING', enum: ['in_store', 'delivery'] },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>fees_and_tip: { type: 'NUMBER' },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>tax: { type: 'NUMBER' },</p>
+<p class="p1"><span class="Apple-converted-space">              </span>items: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: 'ARRAY',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items: {</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>type: 'OBJECT',</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>properties: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>raw_name: { type: 'STRING' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>normalized_name: { type: 'STRING' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>category: {</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>type: 'STRING',</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>enum: ['Produce', 'Meat &amp; Dairy', 'Pantry', 'Snacks &amp; Beverages', 'Prepared/Takeout', 'Non-Food']</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>quantity: { type: 'NUMBER' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>total_price: { type: 'NUMBER' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>is_food: { type: 'BOOLEAN' }</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>required: ['raw_name', 'normalized_name', 'category', 'quantity', 'total_price', 'is_food']</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>required: ['merchant', 'date', 'order_type', 'fees_and_tip', 'tax', 'items']</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const apiKey = localStorage.getItem(API_KEY_STORAGE) || '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const result = await fetchWithBackoff(apiUrl, payload);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const textResponse = result?.candidates?.[0]?.content?.parts?.[0]?.text;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!textResponse) throw new Error('Empty response from Gemini API');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const parsedData = JSON.parse(textResponse);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>openDraftInEditor(parsedData);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast(`Extracted ${parsedData.items?.length || 0} line items from ${parsedData.merchant || 'receipt'}!`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (err) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Graceful fallback heuristic parser if running offline/locally without an API key</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (rawText) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const fallback = heuristicTextFallback(rawText);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>openDraftInEditor(fallback);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showToast('Parsed using local offline fallback (add Gemini API key in settings for AI vision).', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>showToast('Could not reach Gemini API. Add your API key in Settings (top right) or try Sample Receipt.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} finally {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>parseBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>parseBtn.classList.remove('opacity-60');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>loader.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>async function fetchWithBackoff(url, payload, retries = 3, delay = 1000) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (let attempt = 0; attempt &lt;= retries; attempt++) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const response = await fetch(url, {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>method: 'POST',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>headers: { 'Content-Type': 'application/json' },</p>
+<p class="p1"><span class="Apple-converted-space">          </span>body: JSON.stringify(payload)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (response.ok) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return await response.json();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (attempt === retries || (response.status !== 429 &amp;&amp; response.status &lt; 500)) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>throw new Error(`HTTP ${response.status}`);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>await new Promise(res =&gt; setTimeout(res, delay * Math.pow(2, attempt)));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Lightweight regex fallback when user runs standalone HTML offline without a key</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function heuristicTextFallback(text) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const lines = text.split('\n').map(l =&gt; l.trim()).filter(Boolean);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const merchant = lines[0]?.replace(/[^a-zA-Z0-9 '&amp;-]/g, '').trim() || 'Store Receipt';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const items = [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let tax = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let fees = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>lines.slice(1).forEach(line =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const match = line.match(/^(.+?)\s+\$?(\d+\.\d{2})$/);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!match) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const label = match[1].trim();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const price = parseFloat(match[2]);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const lower = label.toLowerCase();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lower.includes('total') || lower.includes('subtotal')) return;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lower.includes('tax')) { tax += price; return; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lower.includes('fee') || lower.includes('tip') || lower.includes('delivery')) { fees += price; return; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isNonFood = /(paper|towel|soap|trash|bag|detergent|shampoo|tissue)/i.test(lower);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>items.push({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>raw_name: label,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>normalized_name: label.replace(/\b\w/g, c =&gt; c.toUpperCase()),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>category: isNonFood ? 'Non-Food' : 'Pantry',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>quantity: 1,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>total_price: price,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>is_food: !isNonFood</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>merchant,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: daysAgoISO(0),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>order_type: fees &gt; 0 ? 'delivery' : 'in_store',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fees_and_tip: Number(fees.toFixed(2)),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tax: Number(tax.toFixed(2)),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>items: items.length ? items : [{ raw_name: 'Manual Item', normalized_name: 'Grocery Item', category: 'Pantry', quantity: 1, total_price: 0, is_food: true }]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 7. EDITABLE REVIEW WORKBENCH</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openDraftInEditor(data) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: 'rec-' + Date.now(),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>merchant: data.merchant || 'Unknown Store',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>date: data.date || daysAgoISO(0),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>order_type: data.order_type || 'in_store',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>fees_and_tip: Number(data.fees_and_tip || 0),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tax: Number(data.tax || 0),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>items: (data.items || []).map(item =&gt; ({</p>
+<p class="p1"><span class="Apple-converted-space">          </span>raw_name: item.raw_name || '',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>normalized_name: item.normalized_name || item.raw_name || 'Item',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>category: CATEGORIES.includes(item.category) ? item.category : 'Pantry',</p>
+<p class="p1"><span class="Apple-converted-space">          </span>quantity: Number(item.quantity || 1),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>total_price: Number(item.total_price || 0),</p>
+<p class="p1"><span class="Apple-converted-space">          </span>is_food: item.is_food !== undefined ? Boolean(item.is_food) : item.category !== 'Non-Food'</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}))</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('edit-merchant').value = currentDraft.merchant;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('edit-date').value = currentDraft.date;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('edit-order-type').value = currentDraft.order_type;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('edit-fees').value = currentDraft.fees_and_tip.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('edit-tax').value = currentDraft.tax.toFixed(2);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderDraftItems();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const workbench = document.getElementById('review-workbench');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>workbench.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>workbench.scrollIntoView({ behavior: 'smooth', block: 'nearest' });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderDraftItems() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('draft-items-list');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.items.forEach((item, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const row = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.className = 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 grid grid-cols-12 gap-2.5 items-center';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const categoryOptions = CATEGORIES.map(cat =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`&lt;option value="${cat}" ${item.category === cat ? 'selected' : ''}&gt;${cat}&lt;/option&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">        </span>).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>row.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Normalized Product Name &amp; Raw Receipt Tag --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="col-span-12 sm:col-span-5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="text" value="${escapeHtml(item.normalized_name)}"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>onchange="updateDraftItem(${idx}, 'normalized_name', this.value)"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>placeholder="Normalized product name"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${item.raw_name ? `&lt;div class="text-[11px] font-mono text-slate-400 mt-0.5 truncate"&gt;Receipt: ${escapeHtml(item.raw_name)}&lt;/div&gt;` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Category Selector --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="col-span-6 sm:col-span-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select onchange="updateDraftItemCategory(${idx}, this.value)"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${categoryOptions}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Price Input --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="col-span-3 sm:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400"&gt;$&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input type="number" step="0.01" value="${item.total_price.toFixed(2)}"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>oninput="updateDraftItem(${idx}, 'total_price', parseFloat(this.value) || 0)"</p>
+<p class="p1"><span class="Apple-converted-space">                </span>class="w-full pl-6 pr-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/40" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Is Food Toggle &amp; Delete --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="col-span-3 sm:col-span-2 flex items-center justify-end gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label title="Count toward Food Spend?" class="flex items-center gap-1 cursor-pointer select-none text-xs font-medium ${item.is_food ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input type="checkbox" ${item.is_food ? 'checked' : ''} onchange="updateDraftItem(${idx}, 'is_food', this.checked)" class="rounded accent-emerald-600 w-4 h-4" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="hidden md:inline"&gt;Food&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button type="button" onclick="removeDraftItem(${idx})" title="Remove item" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;i data-lucide="trash-2" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.appendChild(row);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>recalculateDraftTotals();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateDraftItem(idx, field, value) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.items[idx][field] = value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (field === 'is_food') renderDraftItems();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>else recalculateDraftTotals();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateDraftItemCategory(idx, category) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.items[idx].category = category;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.items[idx].is_food = category !== 'Non-Food';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderDraftItems();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addBlankItemRow() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.items.push({</p>
+<p class="p1"><span class="Apple-converted-space">        </span>raw_name: 'MANUAL ENTRY',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>normalized_name: '',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>category: 'Produce',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>quantity: 1,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>total_price: 0.00,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>is_food: true</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderDraftItems();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function removeDraftItem(idx) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.items.splice(idx, 1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderDraftItems();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function recalculateDraftTotals() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!currentDraft) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const fees = parseFloat(document.getElementById('edit-fees').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const tax = parseFloat(document.getElementById('edit-tax').value) || 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>let foodSum = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let nonFoodItemSum = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.items.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (item.is_food) foodSum += item.total_price;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>else nonFoodItemSum += item.total_price;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const overhead = nonFoodItemSum + fees + tax;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const grand = foodSum + overhead;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('draft-food-total').textContent = formatCurrency(foodSum);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('draft-nonfood-total').textContent = formatCurrency(overhead);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('draft-grand-total').textContent = formatCurrency(grand);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function discardDraft() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft = null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('review-workbench').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>clearSelectedImage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('raw-receipt-text').value = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveDraftReceipt() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!currentDraft || currentDraft.items.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('Add at least one item before saving.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.merchant = document.getElementById('edit-merchant').value.trim() || 'Store Receipt';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.date = document.getElementById('edit-date').value || daysAgoISO(0);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.order_type = document.getElementById('edit-order-type').value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.fees_and_tip = parseFloat(document.getElementById('edit-fees').value) || 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.tax = parseFloat(document.getElementById('edit-tax').value) || 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Clean empty normalized names</p>
+<p class="p1"><span class="Apple-converted-space">      </span>currentDraft.items.forEach(it =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!it.normalized_name.trim()) it.normalized_name = it.raw_name || 'Unnamed Product';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>receipts.unshift(currentDraft);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveReceiptsToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>discardDraft();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast('Receipt saved! Switching to product insights...');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>switchTab('dashboard');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 8. ANALYTICS DASHBOARD RENDERING</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setDateFilter(filter) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dateFilter = filter;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('.filter-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const active = btn.dataset.filter === filter;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.className = active</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderDashboard();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function getFilteredReceipts() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (dateFilter === 'all') return receipts;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return receipts.filter(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const d = new Date(r.date + 'T00:00:00');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (dateFilter === 'month') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return d.getMonth() === now.getMonth() &amp;&amp; d.getFullYear() === now.getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (dateFilter === '30d') {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const diffDays = (now - d) / (1000 * 60 * 60 * 24);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>return diffDays &lt;= 30;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderDashboard() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Ensure active filter button styles are synced</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('.filter-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const active = btn.dataset.filter === dateFilter;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.className = active</p>
+<p class="p1"><span class="Apple-converted-space">          </span>? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm'</p>
+<p class="p1"><span class="Apple-converted-space">          </span>: 'filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const filtered = getFilteredReceipts();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let foodSpend = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let nonFoodItemSpend = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let feesAndTaxSpend = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let totalItems = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let inStoreTotal = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let deliveryTotal = 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const categoryTotals = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'Produce': 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'Meat &amp; Dairy': 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'Pantry': 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'Snacks &amp; Beverages': 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'Prepared/Takeout': 0,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>'Non-Food': 0</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const productMap = new Map();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const selectedCatFilter = document.getElementById('product-category-filter').value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>filtered.forEach(rec =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let recTotal = (rec.fees_and_tip || 0) + (rec.tax || 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>feesAndTaxSpend += (rec.fees_and_tip || 0) + (rec.tax || 0);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>(rec.items || []).forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>totalItems++;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const price = Number(item.total_price || 0);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>recTotal += price;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (item.is_food) foodSpend += price;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>else nonFoodItemSpend += price;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const cat = CATEGORIES.includes(item.category) ? item.category : 'Pantry';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>categoryTotals[cat] = (categoryTotals[cat] || 0) + price;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>// Group by normalized product name</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if (selectedCatFilter === 'ALL' || cat === selectedCatFilter) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const key = item.normalized_name.trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!productMap.has(key)) {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>productMap.set(key, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: item.normalized_name.trim(),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>category: cat,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>totalSpend: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>count: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>merchants: new Set()</p>
+<p class="p1"><span class="Apple-converted-space">              </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const entry = productMap.get(key);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entry.totalSpend += price;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entry.count += (item.quantity || 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>entry.merchants.add(rec.merchant);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (rec.order_type === 'delivery') deliveryTotal += recTotal;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>else inStoreTotal += recTotal;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const totalOverhead = nonFoodItemSpend + feesAndTaxSpend;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const grandTotal = foodSpend + totalOverhead;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const foodPct = grandTotal &gt; 0 ? Math.round((foodSpend / grandTotal) * 100) : 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Update KPI Cards</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpi-food-spend').textContent = formatCurrency(foodSpend);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpi-food-pct').textContent = `${foodPct}% of ${formatCurrency(grandTotal)} total`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpi-overhead-spend').textContent = formatCurrency(totalOverhead);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpi-overhead-breakdown').textContent = `${formatCurrency(feesAndTaxSpend)} fees/tax · ${formatCurrency(nonFoodItemSpend)} non-food`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpi-receipt-count').textContent = filtered.length;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('kpi-item-count').textContent = `${totalItems} individual line items`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Find Top Food Category</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const foodCategoriesOnly = Object.entries(categoryTotals).filter(([c]) =&gt; c !== 'Non-Food');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>foodCategoriesOnly.sort((a, b) =&gt; b[1] - a[1]);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (foodCategoriesOnly.length &amp;&amp; foodCategoriesOnly[0][1] &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('kpi-top-category').textContent = foodCategoriesOnly[0][0];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('kpi-top-category-amt').textContent = `${formatCurrency(foodCategoriesOnly[0][1])} spent`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('kpi-top-category').textContent = '—';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('kpi-top-category-amt').textContent = '$0.00 spent';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Channel Split</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (grandTotal &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const storePct = Math.round((inStoreTotal / grandTotal) * 100);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('channel-split-label').textContent = `${storePct}% In-Store / ${100 - storePct}% Delivery`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('channel-split-label').textContent = '—';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Render Category Progress Bars (including Delivery Fees &amp; Tax as a clear line)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const allBars = [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>...Object.entries(categoryTotals),</p>
+<p class="p1"><span class="Apple-converted-space">        </span>['Delivery Fees, Tips &amp; Tax', feesAndTaxSpend]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>].sort((a, b) =&gt; b[1] - a[1]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const maxBarVal = Math.max(...allBars.map(b =&gt; b[1]), 1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const barsContainer = document.getElementById('category-bars-container');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>barsContainer.innerHTML = allBars.map(([label, amount]) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pctWidth = Math.round((amount / maxBarVal) * 100);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const shareOfTotal = grandTotal &gt; 0 ? Math.round((amount / grandTotal) * 100) : 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const barColor = CATEGORY_COLORS[label]?.bar || 'bg-amber-400';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center justify-between text-xs mb-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="font-semibold text-slate-700 dark:text-slate-200"&gt;${label}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="font-mono text-slate-600 dark:text-slate-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;strong&gt;${formatCurrency(amount)}&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="text-slate-400 ml-1"&gt;(${shareOfTotal}%)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="h-full rounded-full ${barColor} transition-all duration-500" style="width: ${pctWidth}%"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Render Top Purchased Products Leaderboard</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sortedProducts = Array.from(productMap.values()).sort((a, b) =&gt; b.totalSpend - a.totalSpend).slice(0, 12);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const productsContainer = document.getElementById('top-products-list');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (sortedProducts.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>productsContainer.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="py-10 text-center text-xs text-slate-500 dark:text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>No products match this filter yet. Scan a receipt to start tracking!</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>productsContainer.innerHTML = sortedProducts.map((prod, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const avgUnit = prod.count &gt; 0 ? prod.totalSpend / prod.count : prod.totalSpend;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const badgeStyle = CATEGORY_COLORS[prod.category]?.badge || 'bg-slate-500/10 text-slate-500';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const stores = Array.from(prod.merchants).join(', ');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="py-3 flex items-center justify-between gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-3 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-mono font-bold flex items-center justify-center text-slate-500 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>${idx + 1}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center gap-2 flex-wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="text-sm font-semibold truncate"&gt;${escapeHtml(prod.name)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeStyle}"&gt;${prod.category}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>Bought ${prod.count}× · Avg ${formatCurrency(avgUnit)} · ${escapeHtml(stores)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-right shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="text-sm font-bold font-mono text-slate-900 dark:text-white"&gt;${formatCurrency(prod.totalSpend)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 9. RECEIPT HISTORY &amp; CSV EXPORT</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderHistory() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const container = document.getElementById('receipt-history-list');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (receipts.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>container.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="font-semibold text-sm"&gt;No saved receipts yet&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xs text-slate-500 dark:text-slate-400"&gt;Go to the Scan tab to photograph a receipt or load a sample trip.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.innerHTML = receipts.map((rec, idx) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const foodTotal = (rec.items || []).filter(i =&gt; i.is_food).reduce((s, i) =&gt; s + Number(i.total_price || 0), 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const nonFoodTotal = (rec.items || []).filter(i =&gt; !i.is_food).reduce((s, i) =&gt; s + Number(i.total_price || 0), 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const overhead = nonFoodTotal + Number(rec.fees_and_tip || 0) + Number(rec.tax || 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const total = foodTotal + overhead;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isDelivery = rec.order_type === 'delivery';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const itemRows = (rec.items || []).map(it =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100 dark:border-slate-800/80 last:border-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center gap-2 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="w-1.5 h-1.5 rounded-full ${it.is_food ? 'bg-emerald-500' : 'bg-slate-400'} shrink-0"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="font-medium truncate"&gt;${escapeHtml(it.normalized_name)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;span class="text-[10px] text-slate-400"&gt;(${it.category})&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="font-mono font-semibold shrink-0 ml-2"&gt;${formatCurrency(it.total_price)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;details class="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;summary class="p-4 sm:p-5 cursor-pointer list-none flex items-center justify-between gap-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex items-center gap-3 min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="w-10 h-10 rounded-xl ${isDelivery ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400' : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'} flex items-center justify-center shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;i data-lucide="${isDelivery ? 'bike' : 'store'}" class="w-5 h-5"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="min-w-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="font-bold text-sm truncate"&gt;${escapeHtml(rec.merchant)}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="text-[11px] text-slate-400 font-mono"&gt;${rec.date}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${rec.items.length} items · Food: &lt;span class="text-emerald-600 dark:text-emerald-400 font-semibold"&gt;${formatCurrency(foodTotal)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${overhead &gt; 0 ? ` · Fees/Tax/Non-Food: ${formatCurrency(overhead)}` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flex items-center gap-3 shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="font-mono font-bold text-base"&gt;${formatCurrency(total)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button type="button" onclick="deleteReceipt(event, ${idx})" title="Delete receipt" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;i data-lucide="trash-2" class="w-4 h-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/summary&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="px-4 sm:px-5 pb-4 pt-2 bg-slate-50/60 dark:bg-slate-950/40 border-t border-slate-100 dark:border-slate-800"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>${itemRows}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="mt-2 pt-2 flex flex-wrap justify-end gap-4 text-[11px] font-mono text-slate-500 dark:text-slate-400"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;Fees &amp;amp; Tip: ${formatCurrency(rec.fees_and_tip || 0)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span&gt;Tax: ${formatCurrency(rec.tax || 0)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/details&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>lucide.createIcons();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function deleteReceipt(event, idx) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>event.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>event.stopPropagation();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>receipts.splice(idx, 1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveReceiptsToStorage();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderHistory();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderDashboard();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast('Receipt removed.', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function exportCSV() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!receipts.length) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showToast('No data to export.', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const headers = ['Date', 'Merchant', 'Order_Type', 'Normalized_Product', 'Raw_Receipt_Text', 'Category', 'Is_Food', 'Quantity', 'Item_Price', 'Receipt_Fees_Tip', 'Receipt_Tax'];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const rows = [headers.join(',')];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>receipts.forEach(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>(r.items || []).forEach(it =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const row = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.date,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`"${(r.merchant || '').replace(/"/g, '""')}"`,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>r.order_type,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`"${(it.normalized_name || '').replace(/"/g, '""')}"`,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`"${(it.raw_name || '').replace(/"/g, '""')}"`,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`"${it.category}"`,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>it.is_food ? 'TRUE' : 'FALSE',</p>
+<p class="p1"><span class="Apple-converted-space">            </span>it.quantity || 1,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Number(it.total_price || 0).toFixed(2),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Number(r.fees_and_tip || 0).toFixed(2),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Number(r.tax || 0).toFixed(2)</p>
+<p class="p1"><span class="Apple-converted-space">          </span>];</p>
+<p class="p1"><span class="Apple-converted-space">          </span>rows.push(row.join(','));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const a = document.createElement('a');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.download = `cartlens-food-spending-${daysAgoISO(0)}.csv`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>showToast('Exported itemized CSV ledger!');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 10. FORMATTING HELPERS</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// =========================================================================</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function formatCurrency(num) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return '$' + Number(num || 0).toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(str) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return String(str || '')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&amp;/g, '&amp;amp;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&lt;/g, '&amp;lt;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/&gt;/g, '&amp;gt;')</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.replace(/"/g, '&amp;quot;');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
