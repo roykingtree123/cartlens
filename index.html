@@ -2,932 +2,279 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CartLens — Product-Level Food & Grocery Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CartLens — Product-Level Food Tracker</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --emerald: #059669;
-      --emerald-hover: #047857;
-      --emerald-soft: rgba(16, 185, 129, 0.12);
-      --amber: #d97706;
-      --amber-soft: rgba(245, 158, 11, 0.12);
-      --rose: #e11d48;
-      --rose-soft: rgba(225, 29, 72, 0.12);
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --radius: 16px;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    html.dark {
-      --bg: #020617;
-      --surface: #0f172a;
-      --surface-alt: #1e293b;
-      --border: #1e293b;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --border: #334155;
       --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --emerald: #10b981;
-      --emerald-hover: #059669;
-      --emerald-soft: rgba(16, 185, 129, 0.16);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.15);
-      --rose: #fb7185;
-      --rose-soft: rgba(251, 113, 133, 0.15);
-      --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius: 12px;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Layout & Containers */
-    .container {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--surface);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between;
     }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.125rem;
-      letter-spacing: -0.02em;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #10b981, #0d9488);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 8px; background: var(--primary);
+      display: grid; place-items: center; color: #052e16; font-weight: 800;
     }
-
-    .brand-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-    }
-
-    /* Navigation Tabs */
-    .nav-tabs {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--surface-alt);
-      padding: 4px;
-      border-radius: 12px;
-      overflow-x: auto;
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 9px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .nav-btn:hover { color: var(--text); }
-
-    .nav-btn.active {
-      background: var(--surface);
-      color: var(--emerald);
-      box-shadow: var(--shadow);
-    }
-
-    .badge-pill {
-      font-size: 0.7rem;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--border);
-      color: var(--text);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      transition: background 0.15s ease;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-
-    .icon-btn:hover { background: var(--surface-alt); }
-
-    .status-dot {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-    }
-
-    /* Mobile Nav Bar */
-    @media (max-width: 720px) {
-      .desktop-nav { display: none; }
-      .brand-tag { display: none; }
-      main { padding-bottom: 84px; }
-    }
-
-    @media (min-width: 721px) {
-      .mobile-bottom-nav { display: none; }
-    }
-
-    .mobile-bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px;
-    }
-
-    .mobile-nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 6px 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-    }
-
-    .mobile-nav-btn.active { color: var(--emerald); }
-
-    /* Main Content & Cards */
-    main {
-      flex: 1;
-      padding-top: 24px;
-      padding-bottom: 48px;
-    }
-
-    .tab-view { display: none; }
-    .tab-view.active { display: block; animation: fadeIn 0.2s ease-out; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    .icon-btn:active { transform: scale(0.98); }
+    main { max-width: 780px; margin: 0 auto; padding: 16px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 16px;
     }
-
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+    .status-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer;
     }
-
-    h1, h2, h3 { letter-spacing: -0.02em; }
-    h1 { font-size: 1.25rem; font-weight: 700; }
-    h2 { font-size: 1.05rem; font-weight: 700; }
-    .subtitle { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
-
-    /* Buttons */
+    .status-ok { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; }
+    .status-missing { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d; }
+    h2 { font-size: 1.05rem; margin-bottom: 10px; }
+    p.sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; line-height: 1.4; }
     .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      padding: 9px 14px;
-      border-radius: 11px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: all 0.15s ease;
+      background: var(--primary); color: #042f1e; border: none; border-radius: 10px;
+      padding: 12px 16px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
-
-    .btn:hover { background: var(--surface-alt); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--emerald);
-      border-color: var(--emerald);
-      color: #ffffff;
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .row-actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .row-actions .btn { flex: 1; min-width: 130px; padding: 10px; font-size: 0.85rem; }
+    label.upload-zone {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border: 2px dashed var(--border); border-radius: var(--radius); padding: 22px 16px;
+      text-align: center; cursor: pointer; margin-bottom: 12px; background: rgba(15, 23, 42, 0.45);
     }
-    .btn-primary:hover { background: var(--emerald-hover); }
-
-    .btn-soft-emerald {
-      background: var(--emerald-soft);
-      border-color: transparent;
-      color: var(--emerald);
+    label.upload-zone:hover { border-color: var(--primary); }
+    input[type="file"] { display: none; }
+    textarea, input[type="text"], input[type="password"], input[type="number"], input[type="date"], select {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 10px;
     }
-
-    .btn-soft-amber {
-      background: var(--amber-soft);
-      border-color: transparent;
-      color: var(--amber);
+    textarea { min-height: 92px; resize: vertical; }
+    .preview-img { max-width: 100%; max-height: 220px; border-radius: 8px; margin-bottom: 12px; display: none; object-fit: contain; }
+    .item-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; margin-bottom: 10px;
     }
-
-    .btn-soft-rose {
-      background: var(--rose-soft);
-      border-color: transparent;
-      color: var(--rose);
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); }
+    .stat-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; color: var(--primary); }
+    .bar-row { margin-bottom: 10px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 0;
     }
-
-    .btn-sm { padding: 6px 11px; font-size: 0.75rem; border-radius: 9px; }
-
-    /* Grids & Inputs */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+    .nav-item {
+      background: none; border: none; color: var(--muted); padding: 8px 4px;
+      font-size: 0.75rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
     }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    @media (max-width: 768px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .drop-zone {
-      border: 2px dashed var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      background: var(--surface-alt);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      min-height: 200px;
-    }
-
-    label.field-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="url"],
-    input[type="date"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      outline: none;
-    }
-
-    textarea {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      resize: vertical;
-      background: var(--surface-alt);
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--emerald);
-      box-shadow: 0 0 0 3px var(--emerald-soft);
-    }
-
-    .mono { font-family: var(--font-mono); }
-    .text-emerald { color: var(--emerald); }
-    .text-amber { color: var(--amber); }
-    .text-rose { color: var(--rose); }
-    .text-muted { color: var(--text-muted); }
-
-    /* Review Workbench Items */
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 2fr 1.2fr 1.2fr 1fr 1fr;
-      gap: 10px;
-      background: var(--surface-alt);
-      padding: 14px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-    }
-
-    @media (max-width: 768px) {
-      .meta-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    .summary-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 11px;
-      background: var(--surface-alt);
-      font-size: 0.82rem;
-      margin-bottom: 14px;
-    }
-
-    .draft-item-row {
-      display: grid;
-      grid-template-columns: 2.4fr 1.4fr 0.7fr 1fr auto;
-      gap: 8px;
-      align-items: center;
-      padding: 10px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 8px;
-      background: var(--surface);
-    }
-
-    @media (max-width: 720px) {
-      .draft-item-row {
-        grid-template-columns: 1fr 1fr;
-      }
-      .draft-item-name { grid-column: 1 / -1; }
-    }
-
-    /* Dashboard Progress Bars & Leaderboard */
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .kpi-value {
-      font-size: 1.65rem;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      margin: 6px 0 2px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 9px;
-      background: var(--surface-alt);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--emerald);
-      transition: width 0.35s ease;
-    }
-
-    .list-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .list-row:last-child { border-bottom: none; }
-
-    /* Receipt History Accordion */
-    details.receipt-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
-
-    details.receipt-card summary {
-      list-style: none;
-      padding: 14px 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    details.receipt-card summary::-webkit-details-marker { display: none; }
-
-    .receipt-details-body {
-      padding: 12px 16px;
-      background: var(--surface-alt);
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-    }
-
-    /* Toast Notification */
-    #toast-container {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 999;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 360px;
-      pointer-events: none;
-    }
-
+    .nav-item.active { color: var(--primary); }
+    .view { display: none; }
+    .view.active { display: block; }
     .toast {
-      padding: 11px 15px;
-      border-radius: 12px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: #fff;
-      background: #059669;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-      pointer-events: auto;
-      animation: fadeIn 0.2s ease;
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
+      background: #065f46; color: #ecfdf5; border: 1px solid #10b981;
+      padding: 10px 16px; border-radius: 99px; font-size: 0.85rem; font-weight: 600;
+      z-index: 50; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     }
-    .toast.error { background: #e11d48; }
-    .toast.info { background: #334155; }
-
-    .hidden { display: none !important; }
-    .spinner {
-      width: 34px;
-      height: 34px;
-      border: 3px solid var(--emerald-soft);
-      border-top-color: var(--emerald);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin: 0 auto 10px;
+    .error-banner {
+      background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #fecaca; padding: 12px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 12px; display: none;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
-
-  <!-- Toast Banner Container (Never uses alert()) -->
-  <div id="toast-container"></div>
-
-  <!-- Top Navigation Header -->
   <header>
-    <div class="container header-inner">
-      <div class="brand">
-        <div class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-        </div>
-        <span>CartLens</span>
-        <span class="brand-tag">Product-Level AI</span>
-      </div>
-
-      <!-- Desktop Navigation -->
-      <nav class="nav-tabs desktop-nav" aria-label="Primary Navigation">
-        <button type="button" class="nav-btn active" data-tab="scan" onclick="switchTab('scan')">Scan &amp; Parse</button>
-        <button type="button" class="nav-btn" data-tab="dashboard" onclick="switchTab('dashboard')">Insights</button>
-        <button type="button" class="nav-btn" data-tab="history" onclick="switchTab('history')">
-          Receipts <span id="nav-receipt-count" class="badge-pill">0</span>
-        </button>
-        <button type="button" class="nav-btn" data-tab="settings" onclick="switchTab('settings')">Settings</button>
-      </nav>
-
-      <!-- Quick Action Icons -->
-      <div class="header-actions">
-        <button type="button" id="sync-now-btn" class="btn btn-sm btn-soft-emerald hidden" onclick="syncFromGoogleSheet(true)" title="Sync with Google Sheets">
-          <span id="sync-status-text">Sync Sheet</span>
-        </button>
-        <button type="button" class="icon-btn" onclick="switchTab('settings')" title="Open Settings & Google Sheets Sync" aria-label="Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span class="status-dot"></span>
-        </button>
-        <button type="button" class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-      </div>
+    <div class="brand">
+      <div class="brand-icon">CL</div>
+      <span>CartLens</span>
     </div>
+    <button class="icon-btn" onclick="switchTab('settings')">Settings</button>
   </header>
 
-  <!-- Main Content -->
-  <main class="container">
+  <div id="toast" class="toast"></div>
 
-    <!-- ==================== TAB 1: SCAN & PARSE ==================== -->
-    <section id="tab-scan" class="tab-view active">
+  <main>
+    <!-- SCAN & PARSE VIEW -->
+    <section id="view-scan" class="view active">
+      <div id="api-status-pill" class="status-pill status-missing" onclick="switchTab('settings')">
+        <span id="api-status-text">Checking API key...</span>
+        <span>Configure &rarr;</span>
+      </div>
+
+      <div id="scan-error" class="error-banner"></div>
+
       <div class="card">
-        <div class="card-header">
-          <div>
-            <h1>Capture Receipt or Order</h1>
-            <p class="subtitle">Snap a grocery receipt, upload a delivery screenshot, or paste email text.</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm btn-soft-emerald" onclick="loadSampleReceipt('grocery')">Sample Grocery</button>
-            <button type="button" class="btn btn-sm btn-soft-amber" onclick="loadSampleReceipt('delivery')">Sample DoorDash</button>
-          </div>
+        <h2>1. Capture Receipt or Paste Order Text</h2>
+        <p class="sub">Snap a grocery receipt, upload a DoorDash screenshot, or paste email receipt text.</p>
+
+        <div class="row-actions">
+          <button type="button" class="btn btn-secondary" onclick="loadSample('grocery')">Sample Grocery</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSample('doordash')">Sample DoorDash</button>
         </div>
 
+        <label class="upload-zone" for="receipt-file">
+          <strong>Tap to Take Photo or Choose Screenshot</strong>
+          <span style="font-size:0.8rem; color:var(--muted); margin-top:4px;">Supports JPG, PNG, WebP</span>
+          <input id="receipt-file" type="file" accept="image/*" onchange="handleImageSelect(event)" />
+        </label>
+        <img id="image-preview" class="preview-img" alt="Receipt preview" />
+
+        <textarea id="receipt-text" placeholder="Or paste raw receipt / DoorDash email text here..."></textarea>
+
+        <button id="parse-btn" type="button" class="btn" onclick="parseReceipt()">
+          Parse Line Items with Gemini
+        </button>
+      </div>
+
+      <!-- EDITABLE REVIEW WORKBENCH -->
+      <div id="workbench" class="card" style="display:none;">
+        <h2>2. Review & Normalize Products</h2>
         <div class="grid-2">
-          <!-- Photo Upload Zone -->
-          <div class="drop-zone">
-            <input type="file" id="receipt-file-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
-            <input type="file" id="receipt-camera-input" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event)" />
-
-            <div id="image-preview-empty">
-              <div style="width:44px; height:44px; border-radius:12px; background:var(--emerald-soft); color:var(--emerald); display:flex; align-items:center; justify-content:center; margin:0 auto 10px;">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-              </div>
-              <div style="font-weight:700; font-size:0.9rem;">Photo or Screenshot</div>
-              <p class="subtitle" style="max-width:250px; margin:4px auto 14px;">Thermal paper receipts, Instacart, DoorDash, or Uber Eats screenshots</p>
-              <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('receipt-camera-input').click()">Take Photo</button>
-                <button type="button" class="btn btn-sm" onclick="document.getElementById('receipt-file-input').click()">Upload File</button>
-              </div>
-            </div>
-
-            <div id="image-preview-filled" class="hidden" style="width:100%;">
-              <img id="preview-img" src="" alt="Receipt preview" style="max-height:170px; max-width:100%; border-radius:10px; border:1px solid var(--border); margin-bottom:8px;" />
-              <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
-                <span id="preview-filename" class="subtitle" style="max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
-                <button type="button" class="btn btn-sm btn-soft-rose" onclick="clearSelectedImage()">Remove</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Text Paste Zone -->
-          <div style="display:flex; flex-direction:column;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <label class="field-label" for="raw-receipt-text" style="margin:0;">Or Paste Digital / Email Receipt Text</label>
-              <button type="button" class="btn btn-sm" style="padding:2px 8px; font-size:0.7rem;" onclick="document.getElementById('raw-receipt-text').value=''">Clear</button>
-            </div>
-            <textarea id="raw-receipt-text" rows="7" placeholder="Paste email receipt or order summary here...&#10;Example:&#10;Walmart Pickup 12/10/2026&#10;GV WHL MLK 1GAL   3.48&#10;ORG BANANAS       1.89&#10;PAPER TOWELS 6PK  8.97"></textarea>
-          </div>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
-          <span class="subtitle">Normalizes cryptic store abbreviations &amp; separates non-food items via Gemini 2.5 Flash.</span>
-          <button type="button" id="parse-btn" class="btn btn-primary" onclick="parseReceiptWithGemini()">Extract Line Items</button>
-        </div>
-      </div>
-
-      <!-- Loading Spinner -->
-      <div id="parsing-loader" class="card hidden" style="text-align:center; padding:32px;">
-        <div class="spinner"></div>
-        <div style="font-weight:700; font-size:0.95rem;">Analyzing receipt items &amp; normalizing product names...</div>
-        <p class="subtitle">Separating food categories, delivery fees, and household non-food items.</p>
-      </div>
-
-      <!-- Editable Review Workbench -->
-      <div id="review-workbench" class="card hidden">
-        <div class="card-header">
           <div>
-            <h2>Review &amp; Verify Extracted Items</h2>
-            <p class="subtitle">Adjust normalized product names, categories, or uncheck non-food items before saving.</p>
-          </div>
-          <button type="button" class="btn btn-sm" onclick="addBlankItemRow()">+ Add Row</button>
-        </div>
-
-        <div class="meta-grid">
-          <div>
-            <label class="field-label" for="edit-merchant">Merchant / Store</label>
+            <label class="stat-label">Merchant</label>
             <input type="text" id="edit-merchant" />
           </div>
           <div>
-            <label class="field-label" for="edit-date">Date</label>
+            <label class="stat-label">Date</label>
             <input type="date" id="edit-date" />
           </div>
+        </div>
+        <div class="grid-2">
           <div>
-            <label class="field-label" for="edit-order-type">Order Type</label>
-            <select id="edit-order-type">
-              <option value="in_store">In-Store / Pickup</option>
-              <option value="delivery">Delivery / Takeout</option>
-            </select>
+            <label class="stat-label">Tax ($)</label>
+            <input type="number" step="0.01" id="edit-tax" />
           </div>
           <div>
-            <label class="field-label" for="edit-fees">Fees &amp; Tip ($)</label>
-            <input type="number" step="0.01" id="edit-fees" oninput="recalculateDraftTotals()" />
-          </div>
-          <div>
-            <label class="field-label" for="edit-tax">Tax ($)</label>
-            <input type="number" step="0.01" id="edit-tax" oninput="recalculateDraftTotals()" />
+            <label class="stat-label">Fees & Tip ($)</label>
+            <input type="number" step="0.01" id="edit-fees" />
           </div>
         </div>
 
-        <div class="summary-strip mono">
-          <span>Food: <strong id="draft-food-total" class="text-emerald">$0.00</strong></span>
-          <span>Non-Food / Fees / Tax: <strong id="draft-nonfood-total" class="text-amber">$0.00</strong></span>
-          <span>Grand Total: <strong id="draft-grand-total">$0.00</strong></span>
-        </div>
+        <div id="workbench-items"></div>
 
-        <div id="draft-items-list"></div>
-
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
-          <button type="button" class="btn" onclick="discardDraft()">Discard</button>
-          <button type="button" class="btn btn-primary" onclick="saveDraftReceipt()">Save to Tracker</button>
+        <div class="row-actions" style="margin-top:10px;">
+          <button type="button" class="btn btn-secondary" onclick="addBlankItem()">+ Add Item</button>
+          <button type="button" class="btn" onclick="saveCurrentReceipt()">Save Receipt</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: INSIGHTS DASHBOARD ==================== -->
-    <section id="tab-dashboard" class="tab-view">
-      <div class="card" style="padding:14px 18px;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-          <div class="nav-tabs">
-            <button type="button" class="nav-btn filter-btn" data-filter="month" onclick="setDateFilter('month')">This Month</button>
-            <button type="button" class="nav-btn filter-btn" data-filter="30d" onclick="setDateFilter('30d')">Last 30 Days</button>
-            <button type="button" class="nav-btn filter-btn active" data-filter="all" onclick="setDateFilter('all')">All Time</button>
-          </div>
-          <button type="button" class="btn btn-sm" onclick="exportCSV()">Export Itemized CSV</button>
+    <!-- INSIGHTS VIEW -->
+    <section id="view-insights" class="view">
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">True Food Spend</div>
+          <div class="stat-val" id="stat-food">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Fees, Tax & Non-Food</div>
+          <div class="stat-val" id="stat-nonfood" style="color:var(--warning);">$0.00</div>
         </div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:20px;">
-        <div class="kpi-card">
-          <div class="subtitle">True Food Spend</div>
-          <div id="kpi-food-spend" class="kpi-value text-emerald">$0.00</div>
-          <div id="kpi-food-pct" class="subtitle">0% of total spend</div>
-        </div>
-        <div class="kpi-card">
-          <div class="subtitle">Fees, Tips &amp; Non-Food</div>
-          <div id="kpi-overhead-spend" class="kpi-value">$0.00</div>
-          <div id="kpi-overhead-breakdown" class="subtitle">Delivery fees, tax &amp; household</div>
-        </div>
-        <div class="kpi-card">
-          <div class="subtitle">Top Food Category</div>
-          <div id="kpi-top-category" style="font-size:1.15rem; font-weight:800; margin:8px 0 4px;">—</div>
-          <div id="kpi-top-category-amt" class="subtitle mono">$0.00 spent</div>
-        </div>
-        <div class="kpi-card">
-          <div class="subtitle">Trips &amp; Line Items</div>
-          <div id="kpi-receipt-count" class="kpi-value">0</div>
-          <div id="kpi-item-count" class="subtitle">0 products tracked</div>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <!-- Category Breakdown -->
-        <div class="card">
-          <h2>Spending by Category</h2>
-          <p class="subtitle" style="margin-bottom:16px;">Where every dollar goes across food groups &amp; overhead</p>
-          <div id="category-bars-container"></div>
-          <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.8rem;">
-            <span class="text-muted">In-Store vs. Delivery</span>
-            <strong id="channel-split-label" class="mono">—</strong>
-          </div>
-        </div>
-
-        <!-- Top Purchased Products -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2>Top Purchased Products</h2>
-              <p class="subtitle">Grouped by normalized product name</p>
-            </div>
-            <select id="product-category-filter" onchange="renderDashboard()" style="width:auto; padding:6px 10px; font-size:0.78rem;">
-              <option value="ALL">All Categories</option>
-              <option value="Produce">Produce</option>
-              <option value="Meat & Dairy">Meat &amp; Dairy</option>
-              <option value="Pantry">Pantry</option>
-              <option value="Snacks & Beverages">Snacks &amp; Beverages</option>
-              <option value="Prepared/Takeout">Prepared/Takeout</option>
-              <option value="Non-Food">Non-Food</option>
-            </select>
-          </div>
-          <div id="top-products-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: RECEIPT HISTORY ==================== -->
-    <section id="tab-history" class="tab-view">
       <div class="card">
-        <div class="card-header" style="margin-bottom:0;">
-          <div>
-            <h2>Saved Receipts &amp; Orders</h2>
-            <p class="subtitle">Tap any trip to inspect individual products, prices, and fees.</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" onclick="exportCSV()">Export CSV</button>
-            <button type="button" class="btn btn-sm" onclick="resetSampleData()">Load Sample Data</button>
-            <button type="button" class="btn btn-sm btn-soft-rose" onclick="clearAllData()">Clear All</button>
-          </div>
-        </div>
+        <h2>Spending by Category</h2>
+        <div id="category-bars"><p class="sub">No receipts saved yet.</p></div>
       </div>
-      <div id="receipt-history-list"></div>
-    </section>
 
-    <!-- ==================== TAB 4: SETTINGS & GOOGLE SHEETS SYNC ==================== -->
-    <section id="tab-settings" class="tab-view">
       <div class="card">
-        <div class="card-header">
-          <div>
-            <h1>Cloud Sync, API Key &amp; Backups</h1>
-            <p class="subtitle">Connect a free Google Sheet so your receipts persist permanently across devices.</p>
-          </div>
-          <span id="storage-mode-badge" class="badge-pill">Storage Ready</span>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:18px;">
-          <!-- Google Sheets Web App URL -->
-          <div>
-            <label class="field-label" for="gsheet-webhook-input">1. Google Apps Script Web App URL (Permanent Cloud Database)</label>
-            <input type="url" id="gsheet-webhook-input" placeholder="https://script.google.com/macros/s/.../exec" class="mono" />
-            <p class="subtitle" style="margin-top:6px;">
-              Every receipt you save automatically writes to your Google Sheet (creating an <strong>Items</strong> tab for charts and a <strong>RawJSON</strong> tab for cross-device sync).
-            </p>
-          </div>
-
-          <!-- Gemini API Key -->
-          <div>
-            <label class="field-label" for="custom-api-key-input">2. Gemini API Key (Required when running locally or on GitHub Pages)</label>
-            <input type="password" id="custom-api-key-input" placeholder="AIzaSy..." class="mono" />
-            <p class="subtitle" style="margin-top:6px;">
-              Saved locally on this device. Leave blank if using inside Gemini Canvas.
-            </p>
-          </div>
-
-          <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
-            <button type="button" class="btn btn-primary" onclick="saveSettings()">Save Settings &amp; Sync</button>
-            <button type="button" class="btn btn-soft-emerald" onclick="syncFromGoogleSheet(true)">Pull Latest from Google Sheet</button>
-          </div>
-
-          <!-- Manual JSON File Backup -->
-          <div style="padding-top:16px; border-top:1px solid var(--border);">
-            <label class="field-label">3. Manual JSON Backup &amp; Restore</label>
-            <p class="subtitle" style="margin-bottom:10px;">Download a portable backup file of all your receipts or restore one anytime.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <button type="button" class="btn btn-sm" onclick="exportJsonBackup()">Download JSON Backup</button>
-              <button type="button" class="btn btn-sm" onclick="document.getElementById('import-json-input').click()">Restore JSON Backup</button>
-              <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" onchange="importJsonBackup(event)" />
-            </div>
-          </div>
-
-          <!-- Google Apps Script Code Helper -->
-          <div style="padding-top:16px; border-top:1px solid var(--border);">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-              <label class="field-label" style="margin:0;">4. Google Apps Script Code (Paste into Extensions &rarr; Apps Script)</label>
-              <button type="button" class="btn btn-sm btn-soft-emerald" onclick="copyAppsScriptCode()">Copy Script</button>
-            </div>
-            <textarea id="apps-script-preview" rows="8" readonly onclick="this.select()"></textarea>
-          </div>
-        </div>
+        <h2>Top Purchased Products</h2>
+        <div id="top-products"><p class="sub">No products tracked yet.</p></div>
       </div>
     </section>
 
+    <!-- RECEIPTS HISTORY VIEW -->
+    <section id="view-receipts" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 style="margin:0;">Saved Receipts</h2>
+          <button type="button" class="icon-btn" onclick="exportCSV()">Export CSV</button>
+        </div>
+        <div id="receipts-list"><p class="sub">No saved receipts yet.</p></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <h2>Gemini API Configuration</h2>
+        <p class="sub">Stored locally in your browser's <code>localStorage</code>. Never committed to GitHub.</p>
+
+        <label class="stat-label">Gemini API Key (from Google AI Studio)</label>
+        <input type="password" id="cfg-api-key" placeholder="AIzaSy..." autocomplete="off" />
+
+        <label class="stat-label">Google Apps Script Web App URL (Optional Cloud Sync)</label>
+        <input type="text" id="cfg-sheets-url" placeholder="https://script.google.com/macros/s/.../exec" />
+
+        <button type="button" class="btn" onclick="saveSettings()">Save Settings</button>
+      </div>
+
+      <div class="card">
+        <h2>Local Backup & Restore</h2>
+        <p class="sub">Download a snapshot of your receipt ledger or restore from a previous JSON backup.</p>
+        <div class="row-actions">
+          <button type="button" class="btn btn-secondary" onclick="downloadBackup()">Download JSON</button>
+          <label class="btn btn-secondary" for="restore-file" style="margin:0;">
+            Restore JSON
+            <input id="restore-file" type="file" accept=".json" onchange="restoreBackup(event)" />
+          </label>
+        </div>
+        <button type="button" class="btn btn-danger" style="margin-top:8px;" onclick="clearAllData()">Clear All Local Data</button>
+      </div>
+    </section>
   </main>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
-    <button type="button" class="mobile-nav-btn active" data-tab="scan" onclick="switchTab('scan')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-      <span>Scan</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-tab="dashboard" onclick="switchTab('dashboard')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      <span>Insights</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-tab="history" onclick="switchTab('history')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      <span>Receipts</span>
-    </button>
-    <button type="button" class="mobile-nav-btn" data-tab="settings" onclick="switchTab('settings')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span>Settings</span>
-    </button>
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="scan" onclick="switchTab('scan')">Scan</button>
+    <button class="nav-item" data-tab="insights" onclick="switchTab('insights')">Insights</button>
+    <button class="nav-item" data-tab="receipts" onclick="switchTab('receipts')">Receipts</button>
+    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">Settings</button>
   </nav>
 
   <script>
-    // =========================================================================
-    // OPTIONAL: Paste your keys here ONLY if running privately on your phone/device.
-    // Leave empty ("") if hosting on a public GitHub repository!
-    // =========================================================================
-    var USER_CONFIG = {
+    // Optional: leave blank when hosting on public GitHub Pages
+    const USER_CONFIG = {
       GEMINI_API_KEY: "",
       SHEETS_WEBAPP_URL: ""
     };
 
-    // =========================================================================
-    // SAFE STORAGE WRAPPER (Prevents SecurityError in sandboxed iframes / file://)
-    // =========================================================================
-    var memoryStore = {};
-    var hasPersistentLocalStorage = false;
-
-    (function detectStorage() {
-      try {
-        var testKey = "__cartlens_test__";
-        window.localStorage.setItem(testKey, "1");
-        window.localStorage.removeItem(testKey);
-        hasPersistentLocalStorage = true;
-      } catch (e) {
-        hasPersistentLocalStorage = false;
-      }
-    })();
-
-    var safeStorage = {
-      getItem: function(key) {
-        try {
-          if (hasPersistentLocalStorage) {
-            return window.localStorage.getItem(key);
-          }
-        } catch (e) {}
-        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
-      },
-      setItem: function(key, val) {
-        memoryStore[key] = String(val);
-        try {
-          if (hasPersistentLocalStorage) {
-            window.localStorage.setItem(key, String(val));
-          }
-        } catch (e) {}
-      }
+    const STORAGE_KEYS = {
+      API_KEY: "cartlens_gemini_api_key",
+      SHEETS_URL: "cartlens_sheets_url",
+      RECEIPTS: "cartlens_receipts_v1"
     };
 
-    // =========================================================================
-    // APP STATE & CONSTANTS
-    // =========================================================================
-    var STORAGE_KEY = "cartlens_receipts_v1";
-    var API_KEY_STORAGE = "cartlens_gemini_key_v1";
-    var WEBHOOK_STORAGE = "cartlens_gsheet_webhook_v1";
-    var CATEGORIES = [
+    const CATEGORIES = [
       "Produce",
       "Meat & Dairy",
       "Pantry",
@@ -936,1054 +283,450 @@
       "Non-Food"
     ];
 
-    var APPS_SCRIPT_TEMPLATE = [
-      "function doGet(e) {",
-      "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
-      "  var sheet = ss.getSheetByName('RawJSON');",
-      "  if (!sheet) {",
-      "    return ContentService.createTextOutput(JSON.stringify({ receipts: [] })).setMimeType(ContentService.MimeType.JSON);",
-      "  }",
-      "  var raw = sheet.getRange('A1').getValue();",
-      "  var receipts = raw ? JSON.parse(raw) : [];",
-      "  return ContentService.createTextOutput(JSON.stringify({ receipts: receipts })).setMimeType(ContentService.MimeType.JSON);",
-      "}",
-      "",
-      "function doPost(e) {",
-      "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
-      "  var payload = JSON.parse(e.postData.contents);",
-      "  var receipts = payload.receipts || [];",
-      "",
-      "  var rawSheet = ss.getSheetByName('RawJSON') || ss.insertSheet('RawJSON');",
-      "  rawSheet.getRange('A1').setValue(JSON.stringify(receipts));",
-      "",
-      "  var itemSheet = ss.getSheetByName('Items') || ss.insertSheet('Items');",
-      "  itemSheet.clear();",
-      "  itemSheet.appendRow(['Date', 'Merchant', 'Order Type', 'Product', 'Raw Text', 'Category', 'Is Food', 'Qty', 'Price']);",
-      "  receipts.forEach(function(r) {",
-      "    (r.items || []).forEach(function(it) {",
-      "      itemSheet.appendRow([r.date, r.merchant, r.order_type, it.normalized_name, it.raw_name, it.category, it.is_food, it.quantity, it.total_price]);",
-      "    });",
-      "  });",
-      "",
-      "  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);",
-      "}"
-    ].join("\n");
-
-    var receipts = [];
-    var currentDraft = null;
-    var selectedImageBase64 = null;
-    var selectedImageMime = null;
-    var activeTab = "scan";
-    var dateFilter = "all";
-
-    function daysAgoISO(days) {
-      var d = new Date();
-      d.setDate(d.getDate() - days);
-      return d.toISOString().split("T")[0];
+    const memStore = {};
+    function safeGet(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return memStore[key] || null; }
+    }
+    function safeSet(key, val) {
+      memStore[key] = val;
+      try { window.localStorage.setItem(key, val); } catch (e) {}
     }
 
-    function getSeedReceipts() {
-      return [
-        {
-          id: "seed-1",
-          merchant: "Aldi",
-          date: daysAgoISO(2),
-          order_type: "in_store",
-          fees_and_tip: 0.00,
+    function cleanSecret(raw) {
+      return String(raw || "").trim().replace(/^["']+|["']+$/g, "").trim();
+    }
+
+    // Unified API key lookup across config, localStorage, and live input
+    function getApiKey() {
+      const inputEl = document.getElementById("cfg-api-key");
+      const fromInput = inputEl ? cleanSecret(inputEl.value) : "";
+      const fromStore = cleanSecret(safeGet(STORAGE_KEYS.API_KEY));
+      const fromLegacy = cleanSecret(safeGet("gemini_api_key") || safeGet("cartlens_api_key"));
+      const fromConfig = cleanSecret(USER_CONFIG.GEMINI_API_KEY);
+      return fromInput || fromStore || fromLegacy || fromConfig || "";
+    }
+
+    function getSheetsUrl() {
+      const inputEl = document.getElementById("cfg-sheets-url");
+      const fromInput = inputEl ? cleanSecret(inputEl.value) : "";
+      const fromStore = cleanSecret(safeGet(STORAGE_KEYS.SHEETS_URL));
+      const fromConfig = cleanSecret(USER_CONFIG.SHEETS_WEBAPP_URL);
+      return fromInput || fromStore || fromConfig || "";
+    }
+
+    let receipts = [];
+    let draftReceipt = null;
+    let selectedImageBase64 = null;
+    let selectedImageMime = "image/jpeg";
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("scan-error");
+      if (!msg) { el.style.display = "none"; return; }
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function updateApiBadge() {
+      const key = getApiKey();
+      const pill = document.getElementById("api-status-pill");
+      const text = document.getElementById("api-status-text");
+      if (key) {
+        const tail = key.length > 8 ? key.slice(0, 4) + "..." + key.slice(-4) : "Loaded";
+        pill.className = "status-pill status-ok";
+        text.textContent = "API Key Ready (" + tail + ")";
+      } else {
+        pill.className = "status-pill status-missing";
+        text.textContent = "API Key Missing — Tap to Set";
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      const view = document.getElementById("view-" + tabName);
+      if (view) view.classList.add("active");
+      const btn = document.querySelector('.nav-item[data-tab="' + tabName + '"]');
+      if (btn) btn.classList.add("active");
+      if (tabName === "insights") renderInsights();
+      if (tabName === "receipts") renderReceiptsList();
+      if (tabName === "scan") updateApiBadge();
+    }
+
+    function saveSettings() {
+      const key = cleanSecret(document.getElementById("cfg-api-key").value);
+      const url = cleanSecret(document.getElementById("cfg-sheets-url").value);
+      safeSet(STORAGE_KEYS.API_KEY, key);
+      safeSet(STORAGE_KEYS.SHEETS_URL, url);
+      document.getElementById("cfg-api-key").value = key;
+      document.getElementById("cfg-sheets-url").value = url;
+      updateApiBadge();
+      showToast("Settings saved locally");
+      if (url) syncToSheets();
+    }
+
+    function handleImageSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      selectedImageMime = file.type || "image/jpeg";
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        selectedImageBase64 = dataUrl.split(",")[1];
+        const img = document.getElementById("image-preview");
+        img.src = dataUrl;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadSample(type) {
+      showError("");
+      if (type === "grocery") {
+        draftReceipt = {
+          id: "rec_" + Date.now(),
+          merchant: "Dick's Fresh Market",
+          date: new Date().toISOString().slice(0, 10),
           tax: 1.42,
+          fees_and_tip: 0,
           items: [
-            { raw_name: "ORG BANANAS", normalized_name: "Organic Bananas", category: "Produce", quantity: 1, total_price: 1.89, is_food: true },
-            { raw_name: "AVOCADOS 4CT", normalized_name: "Avocados (4 Pack)", category: "Produce", quantity: 1, total_price: 3.49, is_food: true },
-            { raw_name: "FRNDLY FRM WHL MLK", normalized_name: "Whole Milk (1 Gallon)", category: "Meat & Dairy", quantity: 1, total_price: 3.19, is_food: true },
-            { raw_name: "CHKN BRST BNLS", normalized_name: "Chicken Breast (Boneless)", category: "Meat & Dairy", quantity: 1, total_price: 9.85, is_food: true },
-            { raw_name: "CLNCY TORTILLA CHPS", normalized_name: "Tortilla Chips", category: "Snacks & Beverages", quantity: 2, total_price: 4.38, is_food: true },
-            { raw_name: "SPRKLNG WTR LIME 12PK", normalized_name: "Sparkling Water (12 Pack)", category: "Snacks & Beverages", quantity: 1, total_price: 4.29, is_food: true },
-            { raw_name: "BOULDER PPR TWLS", normalized_name: "Paper Towels", category: "Non-Food", quantity: 1, total_price: 7.99, is_food: false }
+            { raw_name: "ORG BANANAS", normalized_name: "Organic Bananas", category: "Produce", quantity: 1, total_price: 2.39, is_food: true },
+            { raw_name: "KEMP 2% MLK GAL", normalized_name: "2% Milk (1 Gallon)", category: "Meat & Dairy", quantity: 1, total_price: 4.19, is_food: true },
+            { raw_name: "BNLS CHKN BRST", normalized_name: "Boneless Chicken Breast", category: "Meat & Dairy", quantity: 1, total_price: 9.85, is_food: true },
+            { raw_name: "BOUNTY PPR TWL", normalized_name: "Paper Towels", category: "Non-Food", quantity: 1, total_price: 6.49, is_food: false }
           ]
-        },
-        {
-          id: "seed-2",
+        };
+      } else {
+        draftReceipt = {
+          id: "rec_" + Date.now(),
           merchant: "DoorDash - Chipotle",
-          date: daysAgoISO(5),
-          order_type: "delivery",
-          fees_and_tip: 9.45,
-          tax: 2.38,
-          items: [
-            { raw_name: "CHKN BURRITO BOWL", normalized_name: "Chicken Burrito Bowl", category: "Prepared/Takeout", quantity: 1, total_price: 11.75, is_food: true },
-            { raw_name: "STEAK QUESADILLA", normalized_name: "Steak Quesadilla", category: "Prepared/Takeout", quantity: 1, total_price: 12.95, is_food: true },
-            { raw_name: "CHIPS & GUAC", normalized_name: "Chips & Guacamole", category: "Snacks & Beverages", quantity: 1, total_price: 4.95, is_food: true }
-          ]
-        },
-        {
-          id: "seed-3",
-          merchant: "Walmart Supercenter",
-          date: daysAgoISO(11),
-          order_type: "in_store",
-          fees_and_tip: 0.00,
+          date: new Date().toISOString().slice(0, 10),
           tax: 2.15,
+          fees_and_tip: 7.50,
           items: [
-            { raw_name: "GV WHL MLK 1GAL", normalized_name: "Whole Milk (1 Gallon)", category: "Meat & Dairy", quantity: 1, total_price: 3.48, is_food: true },
-            { raw_name: "LRG WHT EGGS 18CT", normalized_name: "Large Eggs (18 Count)", category: "Meat & Dairy", quantity: 1, total_price: 4.62, is_food: true },
-            { raw_name: "ORG BANANAS", normalized_name: "Organic Bananas", category: "Produce", quantity: 1, total_price: 2.12, is_food: true },
-            { raw_name: "HONEYCRISP APPLES", normalized_name: "Honeycrisp Apples", category: "Produce", quantity: 1, total_price: 5.40, is_food: true },
-            { raw_name: "BARILLA SPAGHETTI", normalized_name: "Spaghetti Pasta", category: "Pantry", quantity: 2, total_price: 3.68, is_food: true },
-            { raw_name: "RAOS MARINARA 24OZ", normalized_name: "Marinara Pasta Sauce", category: "Pantry", quantity: 1, total_price: 6.88, is_food: true },
-            { raw_name: "SPRKLNG WTR LIME 12PK", normalized_name: "Sparkling Water (12 Pack)", category: "Snacks & Beverages", quantity: 1, total_price: 4.48, is_food: true },
-            { raw_name: "HEFTY TRASH BAGS", normalized_name: "Trash Bags", category: "Non-Food", quantity: 1, total_price: 11.97, is_food: false }
+            { raw_name: "Chicken Burrito Bowl", normalized_name: "Chicken Burrito Bowl", category: "Prepared/Takeout", quantity: 1, total_price: 12.95, is_food: true },
+            { raw_name: "Chips & Guac", normalized_name: "Chips & Guacamole", category: "Snacks & Beverages", quantity: 1, total_price: 4.95, is_food: true }
           ]
-        }
-      ];
-    }
-
-    function getActiveApiKey() {
-      return (safeStorage.getItem(API_KEY_STORAGE) || USER_CONFIG.GEMINI_API_KEY || "").trim();
-    }
-
-    function getActiveWebhookUrl() {
-      return (safeStorage.getItem(WEBHOOK_STORAGE) || USER_CONFIG.SHEETS_WEBAPP_URL || "").trim();
-    }
-
-    // =========================================================================
-    // INITIALIZATION
-    // =========================================================================
-    function initApp() {
-      try {
-        var savedTheme = safeStorage.getItem("cartlens_theme");
-        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-        if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-          document.documentElement.classList.add("dark");
-        }
-      } catch (e) {}
-
-      loadReceiptsFromStorage();
-
-      var keyInput = document.getElementById("custom-api-key-input");
-      var webhookInput = document.getElementById("gsheet-webhook-input");
-      var scriptBox = document.getElementById("apps-script-preview");
-      var modeBadge = document.getElementById("storage-mode-badge");
-
-      if (keyInput) keyInput.value = getActiveApiKey();
-      if (webhookInput) webhookInput.value = getActiveWebhookUrl();
-      if (scriptBox) scriptBox.value = APPS_SCRIPT_TEMPLATE;
-      if (modeBadge) {
-        modeBadge.textContent = hasPersistentLocalStorage
-          ? "Local Storage Active"
-          : "Sandbox Mode (Use Google Sheets for persistence)";
+        };
       }
-
-      updateSyncBadgeVisibility();
-      switchTab("scan");
-
-      if (getActiveWebhookUrl()) {
-        syncFromGoogleSheet(false);
-      }
+      renderWorkbench();
+      showToast("Sample loaded — review below");
     }
 
-    window.toggleTheme = function() {
-      document.documentElement.classList.toggle("dark");
-      var isDark = document.documentElement.classList.contains("dark");
-      safeStorage.setItem("cartlens_theme", isDark ? "dark" : "light");
-    };
-
-    function showToast(message, type) {
-      var container = document.getElementById("toast-container");
-      if (!container) return;
-      var toast = document.createElement("div");
-      toast.className = "toast" + (type === "error" ? " error" : type === "info" ? " info" : "");
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(function() {
-        toast.style.opacity = "0";
-        toast.style.transition = "opacity 0.25s ease";
-        setTimeout(function() {
-          if (toast.parentNode) toast.parentNode.removeChild(toast);
-        }, 250);
-      }, 3200);
-    }
-
-    // =========================================================================
-    // NAVIGATION
-    // =========================================================================
-    window.switchTab = function(tabName) {
-      activeTab = tabName;
-      var views = document.querySelectorAll(".tab-view");
-      for (var i = 0; i < views.length; i++) {
-        views[i].classList.remove("active");
-      }
-      var target = document.getElementById("tab-" + tabName);
-      if (target) target.classList.add("active");
-
-      var btns = document.querySelectorAll("[data-tab]");
-      for (var j = 0; j < btns.length; j++) {
-        if (btns[j].getAttribute("data-tab") === tabName) {
-          btns[j].classList.add("active");
-        } else {
-          btns[j].classList.remove("active");
-        }
-      }
-
-      if (tabName === "dashboard") renderDashboard();
-      if (tabName === "history") renderHistory();
-    };
-
-    // =========================================================================
-    // STORAGE & GOOGLE SHEETS CLOUD SYNC
-    // =========================================================================
-    function loadReceiptsFromStorage() {
-      try {
-        var raw = safeStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          receipts = JSON.parse(raw);
-        } else {
-          receipts = getSeedReceipts();
-          saveReceiptsToStorage(false);
-        }
-      } catch (e) {
-        receipts = getSeedReceipts();
-      }
-      updateReceiptBadges();
-    }
-
-    function saveReceiptsToStorage(triggerCloudPush) {
-      if (triggerCloudPush === undefined) triggerCloudPush = true;
-      safeStorage.setItem(STORAGE_KEY, JSON.stringify(receipts));
-      updateReceiptBadges();
-      if (triggerCloudPush && getActiveWebhookUrl()) {
-        pushAllReceiptsToGoogleSheet();
-      }
-    }
-
-    function updateReceiptBadges() {
-      var badge = document.getElementById("nav-receipt-count");
-      if (badge) badge.textContent = receipts.length;
-    }
-
-    function updateSyncBadgeVisibility() {
-      var btn = document.getElementById("sync-now-btn");
-      if (!btn) return;
-      if (getActiveWebhookUrl()) {
-        btn.classList.remove("hidden");
-      } else {
-        btn.classList.add("hidden");
-      }
-    }
-
-    window.saveSettings = function() {
-      var keyVal = document.getElementById("custom-api-key-input").value.trim();
-      var webhookVal = document.getElementById("gsheet-webhook-input").value.trim();
-
-      safeStorage.setItem(API_KEY_STORAGE, keyVal);
-      safeStorage.setItem(WEBHOOK_STORAGE, webhookVal);
-      updateSyncBadgeVisibility();
-
-      if (webhookVal) {
-        showToast("Settings saved! Syncing with Google Sheets...", "info");
-        pushAllReceiptsToGoogleSheet().then(function() {
-          syncFromGoogleSheet(true);
-        });
-      } else {
-        showToast("Settings saved locally.");
-      }
-    };
-
-    window.syncFromGoogleSheet = async function(notify) {
-      var webhook = getActiveWebhookUrl();
-      if (!webhook) {
-        if (notify) showToast("Paste your Google Apps Script Web App URL first.", "error");
+    async function parseReceipt() {
+      showError("");
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        showError("Gemini API key is missing. Tap Settings below, paste your AIza... key, and click Save Settings.");
         return;
       }
 
-      var label = document.getElementById("sync-status-text");
-      if (label) label.textContent = "Syncing...";
-
-      try {
-        var res = await fetch(webhook);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        var data = await res.json();
-        var remoteList = Array.isArray(data) ? data : (Array.isArray(data.receipts) ? data.receipts : null);
-
-        if (remoteList) {
-          var mergedMap = {};
-          remoteList.forEach(function(r) { mergedMap[r.id] = r; });
-          receipts.forEach(function(r) {
-            if (!mergedMap[r.id]) mergedMap[r.id] = r;
-          });
-          receipts = Object.keys(mergedMap).map(function(k) { return mergedMap[k]; });
-          receipts.sort(function(a, b) { return (b.date || "").localeCompare(a.date || ""); });
-          safeStorage.setItem(STORAGE_KEY, JSON.stringify(receipts));
-          updateReceiptBadges();
-          if (activeTab === "dashboard") renderDashboard();
-          if (activeTab === "history") renderHistory();
-          if (notify) showToast("Synced " + receipts.length + " receipts from Google Sheets.");
-        }
-        if (label) label.textContent = "Synced";
-      } catch (err) {
-        if (label) label.textContent = "Sync Error";
-        if (notify) showToast("Could not reach Google Sheet URL. Check Web App permissions (Who has access: Anyone).", "error");
+      const rawText = document.getElementById("receipt-text").value.trim();
+      if (!selectedImageBase64 && !rawText) {
+        showError("Please attach a receipt photo/screenshot or paste receipt text first.");
+        return;
       }
-    };
 
-    async function pushAllReceiptsToGoogleSheet() {
-      var webhook = getActiveWebhookUrl();
-      if (!webhook) return;
+      const btn = document.getElementById("parse-btn");
+      btn.disabled = true;
+      btn.textContent = "Analyzing receipt with Gemini...";
 
-      var label = document.getElementById("sync-status-text");
-      if (label) label.textContent = "Saving...";
+      const prompt = `Extract all line items from this food or grocery receipt.
+Return ONLY valid JSON matching this structure:
+{
+  "merchant": "Store or restaurant name",
+  "date": "YYYY-MM-DD",
+  "tax": 0.00,
+  "fees_and_tip": 0.00,
+  "items": [
+    {
+      "raw_name": "Exact receipt text",
+      "normalized_name": "Clean human-readable product name",
+      "category": "One of: Produce, Meat & Dairy, Pantry, Snacks & Beverages, Prepared/Takeout, Non-Food",
+      "quantity": 1,
+      "total_price": 0.00,
+      "is_food": true
+    }
+  ]
+}
+Set is_food to false for paper goods, toiletries, cleaning supplies, or pet items.`;
+
+      const parts = [{ text: prompt }];
+      if (rawText) parts.push({ text: "Receipt text:\n" + rawText });
+      if (selectedImageBase64) {
+        parts.push({ inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } });
+      }
 
       try {
-        await fetch(webhook, {
+        const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
+        const response = await fetch(endpoint, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "sync_all", receipts: receipts })
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
         });
-        if (label) label.textContent = "Synced";
+
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error((data.error && data.error.message) || ("HTTP " + response.status));
+        }
+
+        const textOut = data.candidates[0].content.parts[0].text;
+        const parsed = JSON.parse(textOut);
+        draftReceipt = {
+          id: "rec_" + Date.now(),
+          merchant: parsed.merchant || "Unknown Merchant",
+          date: parsed.date || new Date().toISOString().slice(0, 10),
+          tax: Number(parsed.tax) || 0,
+          fees_and_tip: Number(parsed.fees_and_tip) || 0,
+          items: Array.isArray(parsed.items) ? parsed.items.map(it => ({
+            raw_name: it.raw_name || "",
+            normalized_name: it.normalized_name || it.raw_name || "Item",
+            category: CATEGORIES.includes(it.category) ? it.category : "Pantry",
+            quantity: Number(it.quantity) || 1,
+            total_price: Number(it.total_price) || 0,
+            is_food: it.is_food !== false
+          })) : []
+        };
+        renderWorkbench();
+        showToast("Extracted " + draftReceipt.items.length + " items!");
       } catch (err) {
-        if (label) label.textContent = "Offline";
+        showError("Scan failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Parse Line Items with Gemini";
       }
     }
 
-    window.copyAppsScriptCode = function() {
-      var box = document.getElementById("apps-script-preview");
-      if (box) {
-        box.focus();
-        box.select();
-      }
+    function renderWorkbench() {
+      if (!draftReceipt) return;
+      document.getElementById("workbench").style.display = "block";
+      document.getElementById("edit-merchant").value = draftReceipt.merchant;
+      document.getElementById("edit-date").value = draftReceipt.date;
+      document.getElementById("edit-tax").value = draftReceipt.tax;
+      document.getElementById("edit-fees").value = draftReceipt.fees_and_tip;
+
+      const container = document.getElementById("workbench-items");
+      container.innerHTML = "";
+      draftReceipt.items.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "item-card";
+        const options = CATEGORIES.map(c => `<option value="${c}" ${c === item.category ? "selected" : ""}>${c}</option>`).join("");
+        div.innerHTML = `
+          <input type="text" value="${escapeHtml(item.normalized_name)}" onchange="draftReceipt.items[${idx}].normalized_name = this.value" placeholder="Product name" />
+          <div class="grid-3">
+            <select onchange="draftReceipt.items[${idx}].category = this.value">${options}</select>
+            <input type="number" step="0.01" value="${item.total_price}" onchange="draftReceipt.items[${idx}].total_price = parseFloat(this.value) || 0" />
+            <button type="button" class="icon-btn" style="margin-bottom:10px; color:#fca5a5;" onclick="removeDraftItem(${idx})">X</button>
+          </div>
+          <label style="font-size:0.82rem; color:var(--muted); display:flex; align-items:center; gap:6px;">
+            <input type="checkbox" ${item.is_food ? "checked" : ""} onchange="draftReceipt.items[${idx}].is_food = this.checked" />
+            Counts as Food Spend
+          </label>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addBlankItem() {
+      if (!draftReceipt) return;
+      draftReceipt.items.push({ raw_name: "", normalized_name: "New Item", category: "Pantry", quantity: 1, total_price: 0, is_food: true });
+      renderWorkbench();
+    }
+
+    function removeDraftItem(idx) {
+      draftReceipt.items.splice(idx, 1);
+      renderWorkbench();
+    }
+
+    function saveCurrentReceipt() {
+      if (!draftReceipt) return;
+      draftReceipt.merchant = document.getElementById("edit-merchant").value.trim() || "Merchant";
+      draftReceipt.date = document.getElementById("edit-date").value || new Date().toISOString().slice(0, 10);
+      draftReceipt.tax = parseFloat(document.getElementById("edit-tax").value) || 0;
+      draftReceipt.fees_and_tip = parseFloat(document.getElementById("edit-fees").value) || 0;
+
+      receipts.unshift(draftReceipt);
+      safeSet(STORAGE_KEYS.RECEIPTS, JSON.stringify(receipts));
+      draftReceipt = null;
+      document.getElementById("workbench").style.display = "none";
+      document.getElementById("receipt-text").value = "";
+      document.getElementById("image-preview").style.display = "none";
+      selectedImageBase64 = null;
+      showToast("Receipt saved!");
+      syncToSheets();
+    }
+
+    async function syncToSheets() {
+      const url = getSheetsUrl();
+      if (!url) return;
       try {
-        var ok = document.execCommand("copy");
-        if (ok) {
-          showToast("Copied Google Apps Script code to clipboard!");
-          return;
-        }
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ receipts })
+        });
       } catch (e) {}
-      showToast("Script highlighted — press Ctrl+C / Cmd+C or tap Copy.", "info");
-    };
+    }
 
-    window.exportJsonBackup = function() {
-      var blob = new Blob([JSON.stringify(receipts, null, 2)], { type: "application/json" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "cartlens-backup-" + daysAgoISO(0) + ".json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Downloaded JSON backup file.");
-    };
+    function renderInsights() {
+      let foodTotal = 0;
+      let nonFoodTotal = 0;
+      const catMap = {};
+      const prodMap = {};
 
-    window.importJsonBackup = function(event) {
-      var file = event.target.files && event.target.files[0];
+      receipts.forEach(r => {
+        nonFoodTotal += (Number(r.tax) || 0) + (Number(r.fees_and_tip) || 0);
+        (r.items || []).forEach(it => {
+          const price = Number(it.total_price) || 0;
+          if (it.is_food && it.category !== "Non-Food") {
+            foodTotal += price;
+            catMap[it.category] = (catMap[it.category] || 0) + price;
+            const key = it.normalized_name.trim();
+            if (!prodMap[key]) prodMap[key] = { spend: 0, count: 0 };
+            prodMap[key].spend += price;
+            prodMap[key].count += Number(it.quantity) || 1;
+          } else {
+            nonFoodTotal += price;
+          }
+        });
+      });
+
+      document.getElementById("stat-food").textContent = "$" + foodTotal.toFixed(2);
+      document.getElementById("stat-nonfood").textContent = "$" + nonFoodTotal.toFixed(2);
+
+      const catContainer = document.getElementById("category-bars");
+      const sortedCats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+      if (!sortedCats.length) {
+        catContainer.innerHTML = '<p class="sub">No food items logged yet.</p>';
+      } else {
+        catContainer.innerHTML = sortedCats.map(([cat, val]) => {
+          const pct = foodTotal > 0 ? Math.round((val / foodTotal) * 100) : 0;
+          return `
+            <div class="bar-row">
+              <div class="bar-meta"><span>${escapeHtml(cat)}</span><span>$${val.toFixed(2)} (${pct}%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>`;
+        }).join("");
+      }
+
+      const prodContainer = document.getElementById("top-products");
+      const sortedProds = Object.entries(prodMap).sort((a, b) => b[1].spend - a[1].spend).slice(0, 12);
+      if (!sortedProds.length) {
+        prodContainer.innerHTML = '<p class="sub">No products tracked yet.</p>';
+      } else {
+        prodContainer.innerHTML = sortedProds.map(([name, info]) => `
+          <div class="bar-meta" style="padding:8px 0; border-bottom:1px solid var(--border);">
+            <span>${escapeHtml(name)} <span style="color:var(--muted); font-size:0.78rem;">(${info.count}x)</span></span>
+            <strong>$${info.spend.toFixed(2)}</strong>
+          </div>`).join("");
+      }
+    }
+
+    function renderReceiptsList() {
+      const list = document.getElementById("receipts-list");
+      if (!receipts.length) {
+        list.innerHTML = '<p class="sub">No saved receipts yet.</p>';
+        return;
+      }
+      list.innerHTML = receipts.map((r, idx) => {
+        const total = (r.items || []).reduce((s, i) => s + (Number(i.total_price) || 0), 0) + (Number(r.tax) || 0) + (Number(r.fees_and_tip) || 0);
+        return `
+          <div class="item-card" style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong>${escapeHtml(r.merchant)}</strong>
+              <div style="font-size:0.8rem; color:var(--muted);">${escapeHtml(r.date)} &bull; ${(r.items || []).length} items</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <strong>$${total.toFixed(2)}</strong>
+              <button type="button" class="icon-btn" style="color:#fca5a5;" onclick="deleteReceipt(${idx})">Del</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function deleteReceipt(idx) {
+      receipts.splice(idx, 1);
+      safeSet(STORAGE_KEYS.RECEIPTS, JSON.stringify(receipts));
+      renderReceiptsList();
+      showToast("Receipt deleted");
+    }
+
+    function exportCSV() {
+      const rows = [["Date", "Merchant", "Product", "Category", "Qty", "Price", "IsFood"]];
+      receipts.forEach(r => {
+        (r.items || []).forEach(it => {
+          rows.push([r.date, r.merchant, it.normalized_name, it.category, it.quantity, it.total_price, it.is_food]);
+        });
+      });
+      const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+      downloadFile(csv, "cartlens-export.csv", "text/csv");
+    }
+
+    function downloadBackup() {
+      downloadFile(JSON.stringify(receipts, null, 2), "cartlens-backup-" + new Date().toISOString().slice(0, 10) + ".json", "application/json");
+    }
+
+    function restoreBackup(event) {
+      const file = event.target.files[0];
       if (!file) return;
-      var reader = new FileReader();
+      const reader = new FileReader();
       reader.onload = function(e) {
         try {
-          var imported = JSON.parse(e.target.result);
-          if (!Array.isArray(imported)) throw new Error("Invalid format");
-          receipts = imported;
-          saveReceiptsToStorage(true);
-          renderHistory();
-          renderDashboard();
-          showToast("Restored " + receipts.length + " receipts from backup!");
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            receipts = imported;
+            safeSet(STORAGE_KEYS.RECEIPTS, JSON.stringify(receipts));
+            showToast("Restored " + receipts.length + " receipts");
+          }
         } catch (err) {
-          showToast("Invalid JSON backup file.", "error");
+          alert("Invalid backup JSON file.");
         }
       };
       reader.readAsText(file);
-    };
+    }
 
-    window.resetSampleData = function() {
-      receipts = getSeedReceipts();
-      saveReceiptsToStorage(true);
-      renderHistory();
-      renderDashboard();
-      showToast("Restored sample grocery & delivery receipts.");
-    };
-
-    window.clearAllData = function() {
+    function clearAllData() {
+      if (!confirm("Delete all locally saved receipts?")) return;
       receipts = [];
-      saveReceiptsToStorage(true);
-      renderHistory();
-      renderDashboard();
-      showToast("All saved receipts cleared.", "info");
-    };
-
-    // =========================================================================
-    // IMAGE UPLOAD & SAMPLE RECEIPTS
-    // =========================================================================
-    window.handleImageUpload = function(event) {
-      var file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      var reader = new FileReader();
-      reader.onload = function(e) {
-        var dataUrl = e.target.result;
-        selectedImageMime = file.type || "image/jpeg";
-        selectedImageBase64 = dataUrl.split(",")[1];
-
-        document.getElementById("preview-img").src = dataUrl;
-        document.getElementById("preview-filename").textContent = file.name;
-        document.getElementById("image-preview-empty").classList.add("hidden");
-        document.getElementById("image-preview-filled").classList.remove("hidden");
-      };
-      reader.readAsDataURL(file);
-    };
-
-    window.clearSelectedImage = function() {
-      selectedImageBase64 = null;
-      selectedImageMime = null;
-      document.getElementById("receipt-file-input").value = "";
-      document.getElementById("receipt-camera-input").value = "";
-      document.getElementById("image-preview-filled").classList.add("hidden");
-      document.getElementById("image-preview-empty").classList.remove("hidden");
-    };
-
-    window.loadSampleReceipt = function(type) {
-      clearSelectedImage();
-      if (type === "grocery") {
-        document.getElementById("raw-receipt-text").value =
-          "DICK'S FRESH MARKET - MENOMONIE WI\n" +
-          "DATE: " + daysAgoISO(0) + "\n" +
-          "GV WHL MLK 1GAL        3.49\n" +
-          "ORG BANANAS 2.4LB      1.92\n" +
-          "KEMP SHARP CHEDDAR     4.29\n" +
-          "CHOBANI GRK YGRT 4PK   4.99\n" +
-          "SOURDOUGH BOULE        4.49\n" +
-          "BRAWNY PAPER TOWELS    8.99\n" +
-          "TAX                    1.24\n" +
-          "TOTAL                 29.41";
-
-        openDraftInEditor({
-          merchant: "Dick's Fresh Market",
-          date: daysAgoISO(0),
-          order_type: "in_store",
-          fees_and_tip: 0.00,
-          tax: 1.24,
-          items: [
-            { raw_name: "GV WHL MLK 1GAL", normalized_name: "Whole Milk (1 Gallon)", category: "Meat & Dairy", quantity: 1, total_price: 3.49, is_food: true },
-            { raw_name: "ORG BANANAS 2.4LB", normalized_name: "Organic Bananas", category: "Produce", quantity: 1, total_price: 1.92, is_food: true },
-            { raw_name: "KEMP SHARP CHEDDAR", normalized_name: "Sharp Cheddar Cheese", category: "Meat & Dairy", quantity: 1, total_price: 4.29, is_food: true },
-            { raw_name: "CHOBANI GRK YGRT 4PK", normalized_name: "Greek Yogurt (4 Pack)", category: "Meat & Dairy", quantity: 1, total_price: 4.99, is_food: true },
-            { raw_name: "SOURDOUGH BOULE", normalized_name: "Sourdough Bread", category: "Pantry", quantity: 1, total_price: 4.49, is_food: true },
-            { raw_name: "BRAWNY PAPER TOWELS", normalized_name: "Paper Towels", category: "Non-Food", quantity: 1, total_price: 8.99, is_food: false }
-          ]
-        });
-        showToast("Loaded sample grocery receipt! Review items below.");
-      } else {
-        document.getElementById("raw-receipt-text").value =
-          "DOORDASH ORDER RECEIPT\n" +
-          "Merchant: Thai Orchid Cuisine\n" +
-          "Date: " + daysAgoISO(0) + "\n" +
-          "1x Pad Thai Chicken       15.50\n" +
-          "1x Green Curry Tofu       14.95\n" +
-          "2x Thai Iced Tea           9.00\n" +
-          "Delivery Fee               3.99\n" +
-          "Service Fee                4.25\n" +
-          "Dasher Tip                 6.00\n" +
-          "Estimated Tax              2.85\n" +
-          "Total Paid                56.54";
-
-        openDraftInEditor({
-          merchant: "DoorDash - Thai Orchid",
-          date: daysAgoISO(0),
-          order_type: "delivery",
-          fees_and_tip: 14.24,
-          tax: 2.85,
-          items: [
-            { raw_name: "Pad Thai Chicken", normalized_name: "Chicken Pad Thai", category: "Prepared/Takeout", quantity: 1, total_price: 15.50, is_food: true },
-            { raw_name: "Green Curry Tofu", normalized_name: "Tofu Green Curry", category: "Prepared/Takeout", quantity: 1, total_price: 14.95, is_food: true },
-            { raw_name: "Thai Iced Tea", normalized_name: "Thai Iced Tea", category: "Snacks & Beverages", quantity: 2, total_price: 9.00, is_food: true }
-          ]
-        });
-        showToast("Loaded sample DoorDash order! Fees & tip separated.");
-      }
-    };
-
-    // =========================================================================
-    // GEMINI API STRUCTURED RECEIPT PARSER
-    // =========================================================================
-    window.parseReceiptWithGemini = async function() {
-      var rawText = document.getElementById("raw-receipt-text").value.trim();
-      if (!selectedImageBase64 && !rawText) {
-        showToast("Please snap/upload a receipt photo or paste receipt text first.", "error");
-        return;
-      }
-
-      var parseBtn = document.getElementById("parse-btn");
-      var loader = document.getElementById("parsing-loader");
-      parseBtn.disabled = true;
-      loader.classList.remove("hidden");
-      document.getElementById("review-workbench").classList.add("hidden");
-
-      var systemPrompt = [
-        "You are a precision grocery and food receipt parser.",
-        "Extract every line item from the receipt image or text.",
-        "Rules:",
-        "1. Normalize cryptic store abbreviations into clean, standardized product names (e.g., 'GV WHL MLK 1GAL' -> 'Whole Milk (1 Gallon)', 'ORG BANANAS' -> 'Organic Bananas') so repeat items across different stores group cleanly.",
-        "2. Assign each item to strictly one category: 'Produce', 'Meat & Dairy', 'Pantry', 'Snacks & Beverages', 'Prepared/Takeout', or 'Non-Food'.",
-        "3. Set 'is_food' to false for household supplies, paper towels, toiletries, pet food, or cleaning items; true for all edible food/beverages.",
-        "4. Separate delivery fees, service fees, and driver tips into 'fees_and_tip' (do not include them as food items).",
-        "5. Extract tax into 'tax'. If date is missing, use '" + daysAgoISO(0) + "'."
-      ].join("\n");
-
-      var parts = [];
-      if (rawText) {
-        parts.push({ text: "Parse this receipt:\n\n" + rawText });
-      } else {
-        parts.push({ text: "Parse all line items, merchant, date, tax, and any delivery fees/tips from this receipt image." });
-      }
-      if (selectedImageBase64) {
-        parts.push({
-          inlineData: {
-            mimeType: selectedImageMime || "image/jpeg",
-            data: selectedImageBase64
-          }
-        });
-      }
-
-      var payload = {
-        contents: [{ role: "user", parts: parts }],
-        systemInstruction: { parts: [{ text: systemPrompt }] },
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "OBJECT",
-            properties: {
-              merchant: { type: "STRING" },
-              date: { type: "STRING" },
-              order_type: { type: "STRING", enum: ["in_store", "delivery"] },
-              fees_and_tip: { type: "NUMBER" },
-              tax: { type: "NUMBER" },
-              items: {
-                type: "ARRAY",
-                items: {
-                  type: "OBJECT",
-                  properties: {
-                    raw_name: { type: "STRING" },
-                    normalized_name: { type: "STRING" },
-                    category: {
-                      type: "STRING",
-                      enum: ["Produce", "Meat & Dairy", "Pantry", "Snacks & Beverages", "Prepared/Takeout", "Non-Food"]
-                    },
-                    quantity: { type: "NUMBER" },
-                    total_price: { type: "NUMBER" },
-                    is_food: { type: "BOOLEAN" }
-                  },
-                  required: ["raw_name", "normalized_name", "category", "quantity", "total_price", "is_food"]
-                }
-              }
-            },
-            required: ["merchant", "date", "order_type", "fees_and_tip", "tax", "items"]
-          }
-        }
-      };
-
-      var apiKey = getActiveApiKey();
-      var apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey);
-
-      try {
-        var result = await fetchWithBackoff(apiUrl, payload);
-        var textResponse = result && result.candidates && result.candidates[0] &&
-          result.candidates[0].content && result.candidates[0].content.parts &&
-          result.candidates[0].content.parts[0] && result.candidates[0].content.parts[0].text;
-
-        if (!textResponse) throw new Error("Empty response from Gemini API");
-        var parsedData = JSON.parse(textResponse);
-        openDraftInEditor(parsedData);
-        showToast("Extracted " + (parsedData.items ? parsedData.items.length : 0) + " line items!");
-      } catch (err) {
-        if (rawText) {
-          var fallback = heuristicTextFallback(rawText);
-          openDraftInEditor(fallback);
-          showToast("Parsed with offline fallback (add Gemini API key in Settings for AI vision).", "info");
-        } else {
-          showToast("Could not reach Gemini API. Add your API key in the Settings tab or try Sample Receipt.", "error");
-        }
-      } finally {
-        parseBtn.disabled = false;
-        loader.classList.add("hidden");
-      }
-    };
-
-    async function fetchWithBackoff(url, payload) {
-      var retries = 3;
-      var delay = 1000;
-      for (var attempt = 0; attempt <= retries; attempt++) {
-        var response = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (response.ok) return await response.json();
-        if (attempt === retries || (response.status !== 429 && response.status < 500)) {
-          throw new Error("HTTP " + response.status);
-        }
-        await new Promise(function(res) { setTimeout(res, delay * Math.pow(2, attempt)); });
-      }
+      safeSet(STORAGE_KEYS.RECEIPTS, "[]");
+      renderReceiptsList();
+      showToast("All receipts cleared");
     }
 
-    function heuristicTextFallback(text) {
-      var lines = text.split("\n").map(function(l) { return l.trim(); }).filter(Boolean);
-      var merchant = (lines[0] || "Store Receipt").replace(/[^a-zA-Z0-9 '&-]/g, "").trim() || "Store Receipt";
-      var items = [];
-      var tax = 0;
-      var fees = 0;
-
-      lines.slice(1).forEach(function(line) {
-        var match = line.match(/^(.+?)\s+\$?(\d+\.\d{2})$/);
-        if (!match) return;
-        var label = match[1].trim();
-        var price = parseFloat(match[2]);
-        var lower = label.toLowerCase();
-
-        if (lower.indexOf("total") !== -1 || lower.indexOf("subtotal") !== -1) return;
-        if (lower.indexOf("tax") !== -1) { tax += price; return; }
-        if (lower.indexOf("fee") !== -1 || lower.indexOf("tip") !== -1 || lower.indexOf("delivery") !== -1) { fees += price; return; }
-
-        var isNonFood = /(paper|towel|soap|trash|bag|detergent|shampoo|tissue)/i.test(lower);
-        items.push({
-          raw_name: label,
-          normalized_name: label.replace(/\b\w/g, function(c) { return c.toUpperCase(); }),
-          category: isNonFood ? "Non-Food" : "Pantry",
-          quantity: 1,
-          total_price: price,
-          is_food: !isNonFood
-        });
-      });
-
-      return {
-        merchant: merchant,
-        date: daysAgoISO(0),
-        order_type: fees > 0 ? "delivery" : "in_store",
-        fees_and_tip: Number(fees.toFixed(2)),
-        tax: Number(tax.toFixed(2)),
-        items: items.length ? items : [{ raw_name: "Manual Item", normalized_name: "Grocery Item", category: "Pantry", quantity: 1, total_price: 0, is_food: true }]
-      };
-    }
-
-    // =========================================================================
-    // REVIEW WORKBENCH
-    // =========================================================================
-    function openDraftInEditor(data) {
-      currentDraft = {
-        id: "rec-" + Date.now(),
-        merchant: data.merchant || "Unknown Store",
-        date: data.date || daysAgoISO(0),
-        order_type: data.order_type || "in_store",
-        fees_and_tip: Number(data.fees_and_tip || 0),
-        tax: Number(data.tax || 0),
-        items: (data.items || []).map(function(item) {
-          return {
-            raw_name: item.raw_name || "",
-            normalized_name: item.normalized_name || item.raw_name || "Item",
-            category: CATEGORIES.indexOf(item.category) !== -1 ? item.category : "Pantry",
-            quantity: Number(item.quantity || 1),
-            total_price: Number(item.total_price || 0),
-            is_food: item.is_food !== undefined ? Boolean(item.is_food) : item.category !== "Non-Food"
-          };
-        })
-      };
-
-      document.getElementById("edit-merchant").value = currentDraft.merchant;
-      document.getElementById("edit-date").value = currentDraft.date;
-      document.getElementById("edit-order-type").value = currentDraft.order_type;
-      document.getElementById("edit-fees").value = currentDraft.fees_and_tip.toFixed(2);
-      document.getElementById("edit-tax").value = currentDraft.tax.toFixed(2);
-
-      renderDraftItems();
-      var wb = document.getElementById("review-workbench");
-      wb.classList.remove("hidden");
-      wb.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function renderDraftItems() {
-      var container = document.getElementById("draft-items-list");
-      container.innerHTML = "";
-
-      currentDraft.items.forEach(function(item, idx) {
-        var row = document.createElement("div");
-        row.className = "draft-item-row";
-
-        var catOpts = CATEGORIES.map(function(cat) {
-          return '<option value="' + cat + '"' + (item.category === cat ? " selected" : "") + ">" + cat + "</option>";
-        }).join("");
-
-        row.innerHTML =
-          '<div class="draft-item-name">' +
-            '<input type="text" value="' + escapeHtml(item.normalized_name) + '" onchange="updateDraftItem(' + idx + ', \'normalized_name\', this.value)" placeholder="Normalized product name" />' +
-            (item.raw_name ? '<div class="subtitle mono" style="font-size:0.7rem; margin-top:2px;">Receipt: ' + escapeHtml(item.raw_name) + "</div>" : "") +
-          "</div>" +
-          "<div>" +
-            '<select onchange="updateDraftItemCategory(' + idx + ', this.value)">' + catOpts + "</select>" +
-          "</div>" +
-          "<div>" +
-            '<input type="number" min="1" step="1" value="' + (item.quantity || 1) + '" title="Quantity" oninput="updateDraftItem(' + idx + ', \'quantity\', parseFloat(this.value) || 1)" />' +
-          "</div>" +
-          "<div>" +
-            '<input type="number" step="0.01" value="' + item.total_price.toFixed(2) + '" title="Total Price ($)" oninput="updateDraftItem(' + idx + ', \'total_price\', parseFloat(this.value) || 0)" class="mono" />' +
-          "</div>" +
-          '<div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">' +
-            '<label style="display:inline-flex; align-items:center; gap:4px; font-size:0.78rem; font-weight:600; cursor:pointer;">' +
-              '<input type="checkbox"' + (item.is_food ? " checked" : "") + ' onchange="updateDraftItem(' + idx + ', \'is_food\', this.checked)" /> Food' +
-            "</label>" +
-            '<button type="button" class="btn btn-sm btn-soft-rose" onclick="removeDraftItem(' + idx + ')" title="Remove">X</button>' +
-          "</div>";
-
-        container.appendChild(row);
-      });
-
-      recalculateDraftTotals();
-    }
-
-    window.updateDraftItem = function(idx, field, value) {
-      currentDraft.items[idx][field] = value;
-      recalculateDraftTotals();
-    };
-
-    window.updateDraftItemCategory = function(idx, category) {
-      currentDraft.items[idx].category = category;
-      currentDraft.items[idx].is_food = category !== "Non-Food";
-      renderDraftItems();
-    };
-
-    window.addBlankItemRow = function() {
-      currentDraft.items.push({
-        raw_name: "MANUAL ENTRY",
-        normalized_name: "",
-        category: "Produce",
-        quantity: 1,
-        total_price: 0.00,
-        is_food: true
-      });
-      renderDraftItems();
-    };
-
-    window.removeDraftItem = function(idx) {
-      currentDraft.items.splice(idx, 1);
-      renderDraftItems();
-    };
-
-    window.recalculateDraftTotals = function() {
-      if (!currentDraft) return;
-      var fees = parseFloat(document.getElementById("edit-fees").value) || 0;
-      var tax = parseFloat(document.getElementById("edit-tax").value) || 0;
-      var foodSum = 0;
-      var nonFoodSum = 0;
-
-      currentDraft.items.forEach(function(it) {
-        if (it.is_food) foodSum += it.total_price;
-        else nonFoodSum += it.total_price;
-      });
-
-      var overhead = nonFoodSum + fees + tax;
-      document.getElementById("draft-food-total").textContent = formatCurrency(foodSum);
-      document.getElementById("draft-nonfood-total").textContent = formatCurrency(overhead);
-      document.getElementById("draft-grand-total").textContent = formatCurrency(foodSum + overhead);
-    };
-
-    window.discardDraft = function() {
-      currentDraft = null;
-      document.getElementById("review-workbench").classList.add("hidden");
-      clearSelectedImage();
-      document.getElementById("raw-receipt-text").value = "";
-    };
-
-    window.saveDraftReceipt = function() {
-      if (!currentDraft || currentDraft.items.length === 0) {
-        showToast("Add at least one item before saving.", "error");
-        return;
-      }
-      currentDraft.merchant = document.getElementById("edit-merchant").value.trim() || "Store Receipt";
-      currentDraft.date = document.getElementById("edit-date").value || daysAgoISO(0);
-      currentDraft.order_type = document.getElementById("edit-order-type").value;
-      currentDraft.fees_and_tip = parseFloat(document.getElementById("edit-fees").value) || 0;
-      currentDraft.tax = parseFloat(document.getElementById("edit-tax").value) || 0;
-
-      currentDraft.items.forEach(function(it) {
-        if (!it.normalized_name.trim()) it.normalized_name = it.raw_name || "Unnamed Product";
-      });
-
-      receipts.unshift(currentDraft);
-      saveReceiptsToStorage(true);
-      discardDraft();
-      showToast("Receipt saved! Viewing product insights...");
-      switchTab("dashboard");
-    };
-
-    // =========================================================================
-    // INSIGHTS DASHBOARD
-    // =========================================================================
-    window.setDateFilter = function(filter) {
-      dateFilter = filter;
-      var btns = document.querySelectorAll(".filter-btn");
-      for (var i = 0; i < btns.length; i++) {
-        if (btns[i].getAttribute("data-filter") === filter) btns[i].classList.add("active");
-        else btns[i].classList.remove("active");
-      }
-      renderDashboard();
-    };
-
-    function getFilteredReceipts() {
-      if (dateFilter === "all") return receipts;
-      var now = new Date();
-      return receipts.filter(function(r) {
-        var d = new Date(r.date + "T00:00:00");
-        if (dateFilter === "month") {
-          return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-        }
-        if (dateFilter === "30d") {
-          return (now - d) / (1000 * 60 * 60 * 24) <= 30;
-        }
-        return true;
-      });
-    }
-
-    window.renderDashboard = function() {
-      var filtered = getFilteredReceipts();
-      var foodSpend = 0;
-      var nonFoodItemSpend = 0;
-      var feesAndTaxSpend = 0;
-      var totalItems = 0;
-      var inStoreTotal = 0;
-      var deliveryTotal = 0;
-
-      var categoryTotals = {
-        "Produce": 0,
-        "Meat & Dairy": 0,
-        "Pantry": 0,
-        "Snacks & Beverages": 0,
-        "Prepared/Takeout": 0,
-        "Non-Food": 0
-      };
-
-      var productMap = {};
-      var selectedCatFilter = document.getElementById("product-category-filter").value;
-
-      filtered.forEach(function(rec) {
-        var recOverhead = (rec.fees_and_tip || 0) + (rec.tax || 0);
-        var recTotal = recOverhead;
-        feesAndTaxSpend += recOverhead;
-
-        (rec.items || []).forEach(function(item) {
-          totalItems++;
-          var price = Number(item.total_price || 0);
-          recTotal += price;
-
-          if (item.is_food) foodSpend += price;
-          else nonFoodItemSpend += price;
-
-          var cat = CATEGORIES.indexOf(item.category) !== -1 ? item.category : "Pantry";
-          categoryTotals[cat] = (categoryTotals[cat] || 0) + price;
-
-          if (selectedCatFilter === "ALL" || cat === selectedCatFilter) {
-            var key = item.normalized_name.trim().toLowerCase();
-            if (!productMap[key]) {
-              productMap[key] = {
-                name: item.normalized_name.trim(),
-                category: cat,
-                totalSpend: 0,
-                count: 0,
-                merchants: {}
-              };
-            }
-            productMap[key].totalSpend += price;
-            productMap[key].count += (item.quantity || 1);
-            productMap[key].merchants[rec.merchant] = true;
-          }
-        });
-
-        if (rec.order_type === "delivery") deliveryTotal += recTotal;
-        else inStoreTotal += recTotal;
-      });
-
-      var totalOverhead = nonFoodItemSpend + feesAndTaxSpend;
-      var grandTotal = foodSpend + totalOverhead;
-      var foodPct = grandTotal > 0 ? Math.round((foodSpend / grandTotal) * 100) : 0;
-
-      document.getElementById("kpi-food-spend").textContent = formatCurrency(foodSpend);
-      document.getElementById("kpi-food-pct").textContent = foodPct + "% of " + formatCurrency(grandTotal) + " total";
-      document.getElementById("kpi-overhead-spend").textContent = formatCurrency(totalOverhead);
-      document.getElementById("kpi-overhead-breakdown").textContent = formatCurrency(feesAndTaxSpend) + " fees/tax · " + formatCurrency(nonFoodItemSpend) + " non-food";
-      document.getElementById("kpi-receipt-count").textContent = filtered.length;
-      document.getElementById("kpi-item-count").textContent = totalItems + " line items tracked";
-
-      var foodCats = Object.keys(categoryTotals)
-        .filter(function(c) { return c !== "Non-Food"; })
-        .map(function(c) { return [c, categoryTotals[c]]; })
-        .sort(function(a, b) { return b[1] - a[1]; });
-
-      if (foodCats.length && foodCats[0][1] > 0) {
-        document.getElementById("kpi-top-category").textContent = foodCats[0][0];
-        document.getElementById("kpi-top-category-amt").textContent = formatCurrency(foodCats[0][1]) + " spent";
-      } else {
-        document.getElementById("kpi-top-category").textContent = "—";
-        document.getElementById("kpi-top-category-amt").textContent = "$0.00 spent";
-      }
-
-      if (grandTotal > 0) {
-        var storePct = Math.round((inStoreTotal / grandTotal) * 100);
-        document.getElementById("channel-split-label").textContent = storePct + "% In-Store / " + (100 - storePct) + "% Delivery";
-      } else {
-        document.getElementById("channel-split-label").textContent = "—";
-      }
-
-      var allBars = Object.keys(categoryTotals).map(function(c) { return [c, categoryTotals[c]]; });
-      allBars.push(["Delivery Fees, Tips & Tax", feesAndTaxSpend]);
-      allBars.sort(function(a, b) { return b[1] - a[1]; });
-
-      var maxBar = Math.max.apply(null, allBars.map(function(b) { return b[1]; }).concat([1]));
-      document.getElementById("category-bars-container").innerHTML = allBars.map(function(pair) {
-        var label = pair[0];
-        var amt = pair[1];
-        var widthPct = Math.round((amt / maxBar) * 100);
-        var sharePct = grandTotal > 0 ? Math.round((amt / grandTotal) * 100) : 0;
-        return (
-          '<div style="margin-bottom:12px;">' +
-            '<div style="display:flex; justify-content:space-between; font-size:0.8rem;">' +
-              "<strong>" + escapeHtml(label) + "</strong>" +
-              '<span class="mono">' + formatCurrency(amt) + ' <span class="text-muted">(' + sharePct + "%)</span></span>" +
-            "</div>" +
-            '<div class="progress-track"><div class="progress-fill" style="width:' + widthPct + '%"></div></div>' +
-          "</div>"
-        );
-      }).join("");
-
-      var sortedProducts = Object.keys(productMap)
-        .map(function(k) { return productMap[k]; })
-        .sort(function(a, b) { return b.totalSpend - a.totalSpend; })
-        .slice(0, 12);
-
-      var prodContainer = document.getElementById("top-products-list");
-      if (sortedProducts.length === 0) {
-        prodContainer.innerHTML = '<p class="subtitle" style="padding:20px 0; text-align:center;">No products match this filter yet.</p>';
-        return;
-      }
-
-      prodContainer.innerHTML = sortedProducts.map(function(prod, idx) {
-        var avgUnit = prod.count > 0 ? prod.totalSpend / prod.count : prod.totalSpend;
-        var stores = Object.keys(prod.merchants).join(", ");
-        return (
-          '<div class="list-row">' +
-            '<div style="min-width:0;">' +
-              '<div style="font-weight:700; font-size:0.86rem;">' + (idx + 1) + ". " + escapeHtml(prod.name) + ' <span class="badge-pill">' + escapeHtml(prod.category) + "</span></div>" +
-              '<div class="subtitle" style="font-size:0.76rem;">Bought ' + prod.count + "× · Avg " + formatCurrency(avgUnit) + " · " + escapeHtml(stores) + "</div>" +
-            "</div>" +
-            '<strong class="mono">' + formatCurrency(prod.totalSpend) + "</strong>" +
-          "</div>"
-        );
-      }).join("");
-    };
-
-    // =========================================================================
-    // RECEIPT HISTORY & CSV EXPORT
-    // =========================================================================
-    window.renderHistory = function() {
-      var container = document.getElementById("receipt-history-list");
-      if (receipts.length === 0) {
-        container.innerHTML = '<div class="card" style="text-align:center; padding:32px;"><strong>No saved receipts yet</strong><p class="subtitle">Go to Scan &amp; Parse to photograph a receipt or load a sample trip.</p></div>';
-        return;
-      }
-
-      container.innerHTML = receipts.map(function(rec, idx) {
-        var foodTotal = (rec.items || []).filter(function(i) { return i.is_food; }).reduce(function(s, i) { return s + Number(i.total_price || 0); }, 0);
-        var nonFoodTotal = (rec.items || []).filter(function(i) { return !i.is_food; }).reduce(function(s, i) { return s + Number(i.total_price || 0); }, 0);
-        var overhead = nonFoodTotal + Number(rec.fees_and_tip || 0) + Number(rec.tax || 0);
-        var total = foodTotal + overhead;
-
-        var rows = (rec.items || []).map(function(it) {
-          return (
-            '<div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--border);">' +
-              "<span>" + escapeHtml(it.normalized_name) + ' <span class="text-muted">(' + escapeHtml(it.category) + ")</span></span>" +
-              '<strong class="mono">' + formatCurrency(it.total_price) + "</strong>" +
-            "</div>"
-          );
-        }).join("");
-
-        return (
-          '<details class="receipt-card">' +
-            "<summary>" +
-              "<div>" +
-                "<strong>" + escapeHtml(rec.merchant) + '</strong> <span class="subtitle mono">' + escapeHtml(rec.date) + "</span>" +
-                '<div class="subtitle">' + rec.items.length + ' items · Food: <span class="text-emerald">' + formatCurrency(foodTotal) + "</span> · Overhead: " + formatCurrency(overhead) + "</div>" +
-              "</div>" +
-              '<div style="display:flex; align-items:center; gap:10px;">' +
-                '<strong class="mono">' + formatCurrency(total) + "</strong>" +
-                '<button type="button" class="btn btn-sm btn-soft-rose" onclick="deleteReceipt(event, ' + idx + ')">Delete</button>' +
-              "</div>" +
-            "</summary>" +
-            '<div class="receipt-details-body">' +
-              rows +
-              '<div class="mono text-muted" style="margin-top:8px; text-align:right; font-size:0.75rem;">Fees &amp; Tip: ' + formatCurrency(rec.fees_and_tip || 0) + " · Tax: " + formatCurrency(rec.tax || 0) + "</div>" +
-            "</div>" +
-          "</details>"
-        );
-      }).join("");
-    };
-
-    window.deleteReceipt = function(event, idx) {
-      event.preventDefault();
-      event.stopPropagation();
-      receipts.splice(idx, 1);
-      saveReceiptsToStorage(true);
-      renderHistory();
-      renderDashboard();
-      showToast("Receipt removed.", "info");
-    };
-
-    window.exportCSV = function() {
-      if (!receipts.length) {
-        showToast("No data to export.", "error");
-        return;
-      }
-      var headers = ["Date", "Merchant", "Order_Type", "Normalized_Product", "Raw_Receipt_Text", "Category", "Is_Food", "Quantity", "Item_Price", "Receipt_Fees_Tip", "Receipt_Tax"];
-      var rows = [headers.join(",")];
-
-      receipts.forEach(function(r) {
-        (r.items || []).forEach(function(it) {
-          rows.push([
-            r.date,
-            '"' + (r.merchant || "").replace(/"/g, '""') + '"',
-            r.order_type,
-            '"' + (it.normalized_name || "").replace(/"/g, '""') + '"',
-            '"' + (it.raw_name || "").replace(/"/g, '""') + '"',
-            '"' + it.category + '"',
-            it.is_food ? "TRUE" : "FALSE",
-            it.quantity || 1,
-            Number(it.total_price || 0).toFixed(2),
-            Number(r.fees_and_tip || 0).toFixed(2),
-            Number(r.tax || 0).toFixed(2)
-          ].join(","));
-        });
-      });
-
-      var blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
       a.href = url;
-      a.download = "cartlens-food-spending-" + daysAgoISO(0) + ".csv";
+      a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Exported itemized CSV ledger!");
-    };
-
-    // =========================================================================
-    // HELPERS & BOOTSTRAP
-    // =========================================================================
-    function formatCurrency(num) {
-      return "$" + Number(num || 0).toFixed(2);
     }
 
     function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initApp);
-    } else {
-      initApp();
-    }
+    // Boot
+    (function init() {
+      try {
+        const saved = safeGet(STORAGE_KEYS.RECEIPTS);
+        if (saved) receipts = JSON.parse(saved);
+      } catch (e) { receipts = []; }
+      document.getElementById("cfg-api-key").value = getApiKey();
+      document.getElementById("cfg-sheets-url").value = getSheetsUrl();
+      updateApiBadge();
+    })();
   </script>
 </body>
 </html>
