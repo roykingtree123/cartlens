@@ -463,24 +463,46 @@ Set is_food to false for paper goods, toiletries, cleaning supplies, or pet item
         parts.push({ inline_data: { mime_type: selectedImageMime, data: selectedImageBase64 } });
       }
 
-      try {
-        const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(apiKey);
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        });
+            const MODELS = [
+        "gemini-3.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-3.5-flash"
+      ];
 
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error((data.error && data.error.message) || ("HTTP " + response.status));
+      try {
+        let parsed = null;
+        let lastError = "All models busy";
+
+        for (const model of MODELS) {
+          btn.textContent = "Trying " + model + "...";
+          const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(apiKey);
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: { responseMimeType: "application/json" }
+            })
+          });
+
+          const data = await response.json();
+          if (response.ok) {
+            const textOut = data.candidates[0].content.parts[0].text;
+            parsed = JSON.parse(textOut);
+            break;
+          }
+
+          lastError = (data.error && data.error.message) || ("HTTP " + response.status);
+          // Only retry next model on temporary overload (503) or rate limit (429)
+          if (response.status !== 503 && response.status !== 429 && response.status !== 404) {
+            throw new Error(lastError);
+          }
         }
 
-        const textOut = data.candidates[0].content.parts[0].text;
-        const parsed = JSON.parse(textOut);
+        if (!parsed) {
+          throw new Error(lastError);
+        }
+
         draftReceipt = {
           id: "rec_" + Date.now(),
           merchant: parsed.merchant || "Unknown Merchant",
